@@ -4,6 +4,7 @@ from collections.abc import Awaitable, Callable
 from functools import wraps
 from typing import Any
 
+from homeassistant.auth.models import User
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED
 from homeassistant.core import HomeAssistant, callback
@@ -16,7 +17,7 @@ from .connection import GravitraxConfigEntry
 from .const import DOMAIN, SIGNAL_PROGRAMS_CHANGED
 from .panel import async_is_on_page
 from .programs import ProgramManager
-from .services import async_may_control
+from .services import async_may_control, async_may_read
 
 type _Handler = Callable[
     [ProgramManager, websocket_api.ActiveConnection, dict[str, Any]], Awaitable[Any]
@@ -82,8 +83,8 @@ def _command(handler: _Handler) -> websocket_api.const.AsyncWebSocketCommandHand
     return _handle
 
 
-def _overview(hass: HomeAssistant) -> list[dict[str, Any]]:
-    """Return the Connects for the page, and what each of them does.
+def _overview(hass: HomeAssistant, user: User) -> list[dict[str, Any]]:
+    """Return the Connects the user may see on the page, and what each of them does.
 
     A hidden one still takes commands: An open page saves the last changes when its
     Connect disappears.
@@ -91,6 +92,8 @@ def _overview(hass: HomeAssistant) -> list[dict[str, Any]]:
     devices = dr.async_get(hass)
     connects: list[dict[str, Any]] = []
     for entry in filter(async_is_on_page, _loaded(hass)):
+        if not async_may_read(hass, user, entry):
+            continue
         connection = entry.runtime_data
         running = connection.programs.running
         connects.extend(
@@ -120,7 +123,7 @@ def _connects(
     @callback
     def _report(*_: Any) -> None:
         nonlocal reported
-        if (connects := _overview(hass)) != reported:
+        if (connects := _overview(hass, connection.user)) != reported:
             reported = connects
             connection.send_message(
                 websocket_api.event_message(msg["id"], {"connects": connects})
@@ -155,6 +158,8 @@ def _subscribe(
     if (entry := _find(hass, msg["entry_id"])) is None:
         _send_not_loaded(connection, msg)
         return
+    if not async_may_read(hass, connection.user, entry):
+        raise Unauthorized
 
     @callback
     def _forward(event: dict[str, Any]) -> None:

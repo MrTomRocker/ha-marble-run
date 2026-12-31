@@ -235,6 +235,33 @@ async def test_rights(
     assert running(loaded) == program_id
 
 
+@pytest.mark.parametrize(
+    ("groups", "may_read"), [([GROUP_ID_READ_ONLY], True), ([], False)]
+)
+async def test_rights_to_watch(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    hass_admin_user: MockUser,
+    client: MockHAClientWebSocket,
+    groups: list[str],
+    may_read: bool,
+) -> None:
+    """Onlookers see what the Connect does, but nobody who may not see its entities."""
+    hass_admin_user.groups = [await hass.auth.async_get_group(g) for g in groups]
+    await client.send_json_auto_id({"type": f"{DOMAIN}/connects/subscribe"})
+    assert (await client.receive_json())["success"]
+    connects = (await client.receive_json())["event"]["connects"]
+    assert [one["entry_id"] for one in connects] == [loaded.entry_id] * may_read
+
+    await client.send_json_auto_id(
+        {"type": f"{DOMAIN}/programs/subscribe", "entry_id": loaded.entry_id}
+    )
+    answer = await client.receive_json()
+    assert answer["success"] is may_read
+    if not may_read:
+        assert answer["error"]["code"] == "unauthorized"
+
+
 async def test_run(
     hass: HomeAssistant,
     connect: FakeConnect,

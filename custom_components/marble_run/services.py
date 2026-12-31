@@ -3,7 +3,7 @@
 from enum import StrEnum
 
 from homeassistant.auth.models import User
-from homeassistant.auth.permissions.const import POLICY_CONTROL
+from homeassistant.auth.permissions.const import POLICY_CONTROL, POLICY_READ
 from homeassistant.const import CommonServiceArgument
 from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import Unauthorized, UnknownUser
@@ -85,8 +85,22 @@ def async_may_control(
     Not only administrators: the page is for children, who have accounts without
     further rights. A program does nothing they could not do with the buttons.
     """
+    return _may(hass, user, entry, POLICY_CONTROL)
+
+
+@callback
+def async_may_read(
+    hass: HomeAssistant, user: User, entry: GravitraxConfigEntry
+) -> bool:
+    """Return whether the user may see what the Connect does."""
+    return _may(hass, user, entry, POLICY_READ)
+
+
+def _may(
+    hass: HomeAssistant, user: User, entry: GravitraxConfigEntry, policy: str
+) -> bool:
     return all(
-        user.permissions.check_entity(entity.entity_id, POLICY_CONTROL)
+        user.permissions.check_entity(entity.entity_id, policy)
         for entity in er.async_entries_for_config_entry(
             er.async_get(hass), entry.entry_id
         )
