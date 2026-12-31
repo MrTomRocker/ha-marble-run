@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    # Work happens on dev, main only follows it.
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     groups:
