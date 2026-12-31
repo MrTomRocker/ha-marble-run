@@ -20,7 +20,7 @@
 and everything at home can release marbles, flip switches and fire the Cannon.
 
 > [!IMPORTANT]
-> **In development, not released yet.** The Connect and the Cannon were tested for real, all other elements only with an
+> **This is an early version.** The Connect and the Cannon were tested for real, all other elements only with an
 > emulated Connect so far, see [Supported elements](#supported-elements).
 
 This is an unofficial project, not affiliated with or endorsed by Ravensburger. GraviTrax is a trademark of
