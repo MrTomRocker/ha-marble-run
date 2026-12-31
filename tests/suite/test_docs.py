@@ -150,6 +150,25 @@ def test_readme_links_work_in_home_assistant() -> None:
     assert not re.findall(r"\]\((?!https?://|#)[^)]+\)", text)
 
 
+def test_readme_without_the_parts_for_github(tmp_path: Path) -> None:
+    """The Marketplace leaves out how to install it, and no link leads there."""
+    marker = r"<!-- ha-marketplace:exclude-{} -->"
+    text, parts = re.subn(
+        marker.format("start") + ".*?" + marker.format("end"),
+        "",
+        (ROOT / "README.md").read_text(encoding="utf-8"),
+        flags=re.DOTALL,
+    )
+    assert parts
+    assert "ha-marketplace" not in text
+    page = tmp_path / "README.md"
+    page.write_text(text, encoding="utf-8")
+    shown = anchors(page)
+    assert {"requirements", "getting-started"} <= shown
+    assert "installation" not in shown
+    assert set(re.findall(r"\]\(#([^)]+)\)", text)) <= shown
+
+
 @pytest.mark.parametrize("text", EXAMPLES)
 async def test_example_is_valid(
     hass: HomeAssistant,

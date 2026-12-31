@@ -1,10 +1,12 @@
 # Marble Run for GraviTrax Connect
 
+<!-- ha-marketplace:exclude-start -->
 [![Release](https://img.shields.io/github/release/MrTomRocker/ha-marble-run?include_prereleases=&sort=semver&color=blue)](https://github.com/MrTomRocker/ha-marble-run/releases)
 [![License](https://img.shields.io/badge/License-MIT-blue)](#credits-and-license)
 [![Issues](https://img.shields.io/github/issues/MrTomRocker/ha-marble-run)](https://github.com/MrTomRocker/ha-marble-run/issues)
 [![Downloads](https://img.shields.io/github/downloads/MrTomRocker/ha-marble-run/total)](https://github.com/MrTomRocker/ha-marble-run/releases)
 [![Tests](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml/badge.svg)](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml)
+<!-- ha-marketplace:exclude-end -->
 
 <div align="center">
   <img width="100%" alt="Marble Run for GraviTrax Connect, a Home Assistant integration: your marble run joins your smart home, both ways. Marble, signal, Home Assistant, disco!" src="https://raw.githubusercontent.com/MrTomRocker/ha-marble-run/main/assets/banner.png">
@@ -52,8 +54,9 @@ Ravensburger.
 
 ---
 
-**Start here:** [Why?](#why-connect-a-marble-run) · [Features](#features) · [Requirements](#requirements) ·
-[Installation](#installation) · [Getting started](#getting-started)<br>
+**Start here:** [Why?](#why-connect-a-marble-run) · [Features](#features) · [Requirements](#requirements) ·<!-- ha-marketplace:exclude-start -->
+[Installation](#installation) ·<!-- ha-marketplace:exclude-end -->
+[Getting started](#getting-started)<br>
 **Understand it:** [How it works](#how-it-works) · [Programming page](#programming-page) · [Bridge mode](#bridge-mode) ·
 [Supported elements](#supported-elements) · [Limitations](#known-limitations)<br>
 **Go deeper:** [Entities](#entities) · [Actions](#actions) · [Options](#options) · [Programs in
@@ -153,6 +156,7 @@ through the installation and shows how to check whether it works.
 A Connect stays connected all the time and permanently uses one of the connections of its receiver. An ESPHome proxy has
 three by default.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace
@@ -163,7 +167,8 @@ The integration is not in the Marketplace catalog yet. Add it as a custom reposi
 2. Choose to add one, enter the GitHub link `https://github.com/MrTomRocker/ha-marble-run` and choose the type
    **Integration**. The Marketplace may ask you to connect to GitHub first.
 3. Open **Marble Run for GraviTrax Connect** and choose **Install**.
-4. Restart Home Assistant.
+
+You can use it right away. Home Assistant asks for a restart only after updates.
 
 [![Open this repository in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MrTomRocker&repository=ha-marble-run&category=integration)
 
@@ -174,12 +179,14 @@ The integration is not in the Marketplace catalog yet. Add it as a custom reposi
 2. Unpack it to `config/custom_components/marble_run/`.
 3. Restart Home Assistant.
 
+<!-- ha-marketplace:exclude-end -->
 ## Getting started
 
 1. **Switch the Connect on** and close the GraviTrax POWER app, which may be using the connection.
 2. **Add it.** Home Assistant discovers the Connect by itself: go to **Settings → Devices & services** and choose
    **Add** on the discovered device. If it does not show up, choose **Add integration** and search for *GraviTrax
-   Connect*.
+   Connect*. If you have just installed it from the Marketplace, always do it this way: Home Assistant discovers the
+   Connect only after its next restart.
 3. **Confirm.** Home Assistant tests the connection before it adds the Connect.
 4. **Try it.** Open the device and send a signal, for example with *Starter red* or *Cannon red*. Then let a marble roll
    through a Trigger: the event *Any element* shows its color.
