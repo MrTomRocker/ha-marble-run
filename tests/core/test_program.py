@@ -3,6 +3,7 @@
 import asyncio
 from collections.abc import Callable
 from contextlib import suppress
+from time import monotonic
 from typing import Any
 
 import pytest
@@ -396,11 +397,17 @@ async def test_repeat() -> None:
 
 async def test_repeat_without_waiting() -> None:
     """A row that never waits is slowed down."""
+    began = monotonic()
     run = Run(row(SEND, repeat=True))
+
+    def possible() -> float:
+        """Return how many rounds fit in, on a busy computer more than expected."""
+        return 1 + (monotonic() - began) / program_module.MIN_LOOP_TIME
+
     await run.settle()
-    assert len(run.log) == 1
+    assert 1 <= len(run.log) <= possible()
     await asyncio.sleep(0.05)
-    assert 2 <= len(run.log) <= 6
+    assert 2 <= len(run.log) <= possible()
     await run.stop()
 
 
