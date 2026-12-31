@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as described
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is an unofficial project. Please do not contact Ravensburger about it.
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: path
+    attributes:
+      label: How does Home Assistant reach the Connect?
+      options:
+        - ESPHome Bluetooth proxy
+        - Local Bluetooth adapter
+        - Both
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: elements
+    attributes:
+      label: POWER elements involved, with their colour
+      placeholder: Starter (red), Finish Trigger (red)
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostics or debug log
+      description: |
+        Download the diagnostics from the device page, or enable debug logging there, reproduce the
+        problem and attach the file. Remove anything you do not want to be public.

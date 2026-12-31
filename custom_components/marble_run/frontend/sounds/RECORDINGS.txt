@@ -1,0 +1,12 @@
+The engines in these sounds are recordings that others gave to everybody. All of them are
+in the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/).
+They were cut, faded and brought to the same loudness, and v8.mp3 was also distorted.
+
+v8.mp3        "Corvette C5 INOX 2001.flac" by Galarne
+              https://freesound.org/s/360451/
+race_car.mp3  "F-1-race-cars-restart-1stLap-Turn11-DR081.wav" by Ears68
+              https://freesound.org/s/150338/
+race.mp3      "Long Beach Indy Car 2014-04-13.aif" by Josh Herman
+              https://freesound.org/s/235261/
+gears.mp3     "F-1raceCar-IdleAndRaceStartDemo.wav" by Ears68
+              https://freesound.org/s/181187/

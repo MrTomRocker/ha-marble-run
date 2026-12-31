@@ -1,0 +1,80 @@
+send_signal:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: marble_run
+    target:
+      required: true
+      example: starter
+      selector:
+        select:
+          translation_key: target
+          options:
+            - all
+            - starter
+            - switch
+            - lever
+            - sound
+            - cannon
+            - cannon_low_shot
+    color:
+      required: true
+      example: red
+      selector:
+        select:
+          translation_key: color
+          options:
+            - red
+            - green
+            - blue
+    count:
+      default: 1
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+    interval:
+      default: 1
+      example: 2
+      selector:
+        number:
+          min: 0
+          max: 60
+          step: 0.1
+          unit_of_measurement: s
+          mode: box
+    advanced:
+      collapsed: true
+      fields:
+        resends:
+          example: 3
+          selector:
+            number:
+              min: 1
+              max: 10
+              mode: box
+
+start_program:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: marble_run
+    program:
+      required: true
+      example: Three laps
+      selector:
+        text:
+
+stop_program:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: marble_run

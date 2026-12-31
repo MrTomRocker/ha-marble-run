@@ -1,0 +1,759 @@
+{
+  "title": "Marble Run for GraviTrax Connect",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Do you want to set up {name}?\n\nHome Assistant now tests the connection. Leave the Connect switched on and close the GraviTrax app, which may be using the connection."
+      },
+      "user": {
+        "description": "Home Assistant now tests the connection. Leave the Connect switched on and close the GraviTrax app, which may be using the connection.",
+        "data": {
+          "address": "Connect"
+        },
+        "data_description": {
+          "address": "The Connects in range that are not set up yet. The last characters belong to the Bluetooth address."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The connection failed. Switch the Connect on, close the GraviTrax app and try again. If you use a Bluetooth proxy, it needs a free connection.",
+      "unknown": "Unexpected error. Details are in the log."
+    },
+    "abort": {
+      "already_configured": "This Connect is already set up.",
+      "already_in_progress": "This Connect is already being set up.",
+      "no_devices_found": "No new Connect found. Switch it on, close the GraviTrax app and make sure that a Bluetooth adapter or proxy is in range that can open connections."
+    }
+  },
+  "config_panel": {
+    "title": "Marble Run",
+    "menu": "Open the sidebar",
+    "heard": "{color} from: {source}",
+    "connection": {
+      "choose": "Choose a Connect",
+      "connected": "Connected",
+      "missing": "Not connected",
+      "disabled": "Connection off",
+      "none": "No Connect yet",
+      "none_help": "Ask an adult to add the Connect under Settings. If it is set up already, it will show up here in a moment.",
+      "missing_help": "The Connect is not there. Switch it on and wait a moment.",
+      "disabled_help": "The connection is switched off. Turn on the switch “Connection” of the Connect.",
+      "running": "“{program}” is running",
+      "waiting": "“{program}” is waiting",
+      "waiting_help": "The Connect is gone. “{program}” takes a break, and stops if it does not come back in a moment."
+    },
+    "programs": {
+      "new": "New program",
+      "new_name": "My program",
+      "empty": "What should your track do?",
+      "empty_help": "Start with an example and change it, or build everything yourself."
+    },
+    "example": {
+      "empty": "Empty program",
+      "empty_help": "You put every block in place.",
+      "laps": "Three laps",
+      "laps_help": "After three green signals the Switch flips, then the next marble rolls.",
+      "chain": "Relay race",
+      "chain_help": "The next marble only starts when the last one has finished.",
+      "fanfare": "Fanfare at the finish",
+      "fanfare_help": "Every Trigger makes a pling, the finish plays a fanfare.",
+      "file": "From a file",
+      "file_help": "Open a program that you saved or that somebody gave you.",
+      "time": "Measure the time",
+      "time_help": "From the start to the finish. The fanfare plays after every new record."
+    },
+    "editor": {
+      "name": "Name of the program",
+      "picture": "Choose a picture",
+      "exclusive": "Elements obey only my program",
+      "shared": "Elements also obey each other",
+      "exclusive_help": "Locked elements blink while the program runs. Triggers then only report, and your program decides what happens.",
+      "undo": "Undo",
+      "copy": "Copy the program",
+      "copy_name": "{name} (copy)",
+      "delete": "Delete program",
+      "delete_question": "Delete “{name}”?",
+      "running": "Running",
+      "stop_first": "Stop the program first, then you can change it.",
+      "start": "Start",
+      "stop": "Stop",
+      "bin": "Drop here to delete",
+      "export": "Save as a file",
+      "other_running": "“{program}” is running right now. It stops when you start this one.",
+      "copy_question": "Where should the copy go?",
+      "copied": "“{program}” is now on {connect}, too."
+    },
+    "row": {
+      "name": "Row {number}",
+      "add": "Another row",
+      "delete": "Delete this row",
+      "full": "A row can hold {count} blocks.",
+      "start": "Start",
+      "whenever": "Whenever",
+      "start_button": "When the program starts",
+      "start_signal": "Whenever a signal arrives",
+      "start_tap": "Only when you tap it",
+      "tap": "Tap",
+      "play": "Start row {number}",
+      "play_note": "With ▶ this row runs at once, however it starts.",
+      "key_note": "The key {number} does the same.",
+      "repeat": "Start again at the end",
+      "again": "Waits for the next signal at the end",
+      "again_tap": "Waits for the next tap at the end",
+      "add_stopwatch": "Another stopwatch",
+      "from": "From",
+      "to": "To",
+      "measures": "Measures again and again"
+    },
+    "sentence": {
+      "send": "Send {color} to: {target}",
+      "wait": "Wait for {color} from: {source}",
+      "wait_many": "Wait for {color} from: {source}, {count} times",
+      "pause": "Pause: {time}",
+      "sound": "Play the sound: {sound}",
+      "sound_on": "Play on {thing}: {sound}",
+      "start": "Begins when the program starts",
+      "start_tap": "Begins when you tap ▶",
+      "start_signal": "Whenever {color} arrives from: {source}",
+      "act": "{thing}: {deed}",
+      "change": "Wait for {thing}: {change}",
+      "change_many": "Wait for {thing}: {change}, {count} times",
+      "start_change": "Whenever {thing}: {change}",
+      "sound_volume": "{sound} at {volume}",
+      "deed_brightness": "{deed} at {brightness} brightness",
+      "part": "{whole} ({part})",
+      "stopwatch": "{start} → {stop}",
+      "on_record": "After a new record: {what}"
+    },
+    "color": {
+      "red": "Red",
+      "green": "Green",
+      "blue": "Blue",
+      "any": "Any color"
+    },
+    "target": {
+      "all": "Everyone",
+      "starter": "Starter",
+      "switch": "Switch",
+      "lever": "Lever",
+      "sound": "Sound",
+      "cannon": "Cannon"
+    },
+    "source": {
+      "trigger": "Trigger",
+      "finish": "Finish Trigger",
+      "starter": "Starter",
+      "remote": "Controller",
+      "color_sensor": "Color Detector",
+      "cannon": "Cannon",
+      "any": "Anyone",
+      "unknown": "Unknown element"
+    },
+    "variant": {
+      "of": "{element} ({variant})",
+      "starter": "Marble released",
+      "starter_pressed": "Button pressed",
+      "color_sensor": "Colored marble",
+      "silver": "Silver marble",
+      "gold": "Gold marble",
+      "cannon": "Normal shot",
+      "cannon_low_shot": "Weak shot"
+    },
+    "sound": {
+      "roll": "Rolling",
+      "clack": "Clacking",
+      "slide": "Slide",
+      "whoosh": "Whoosh",
+      "cannon": "Cannon",
+      "boing": "Boing",
+      "bell": "Bell",
+      "pling": "Pling",
+      "whistle": "Whistle",
+      "laser": "Laser",
+      "drum": "Drum",
+      "drumroll": "Drum roll",
+      "countdown": "Countdown",
+      "v8": "V8 engine",
+      "race_car": "Racing car",
+      "race": "Car race",
+      "gears": "Full throttle",
+      "fanfare": "Fanfare",
+      "applause": "Applause",
+      "oops": "Oh no"
+    },
+    "picture": {
+      "track": "Marble run",
+      "loop": "Loop",
+      "jump": "Jump",
+      "spiral": "Vortex",
+      "tower": "Tower",
+      "chain": "Dominoes",
+      "cannon": "Cannon",
+      "volcano": "Volcano",
+      "magnet": "Magnet",
+      "stopwatch": "Stopwatch",
+      "flag": "Finish flag",
+      "trophy": "Trophy",
+      "disco": "Disco",
+      "rocket": "Rocket",
+      "star": "Star",
+      "crown": "Crown",
+      "robot": "Robot",
+      "ghost": "Ghost",
+      "pirate": "Pirate",
+      "unicorn": "Unicorn",
+      "cat": "Cat",
+      "dog": "Dog",
+      "rabbit": "Rabbit",
+      "heart": "Heart"
+    },
+    "hand": {
+      "title": "Send a signal right now",
+      "red": "Send red to everyone",
+      "green": "Send green to everyone",
+      "blue": "Send blue to everyone"
+    },
+    "block": {
+      "title": "Blocks",
+      "send": "Send",
+      "send_help": "Tell the elements to do something",
+      "wait": "Listen",
+      "wait_help": "Wait until an element reports",
+      "pause": "Pause",
+      "pause_help": "Do nothing for a while",
+      "sound": "Sound",
+      "sound_help": "Play a sound",
+      "pause_note": "Signals that arrive during a pause are not heard.",
+      "sound_note": "The sound comes from every device on which this page is open.",
+      "muted_note": "This device is silent. You can turn the sound on again at the top of the page.",
+      "speaker_note": "Music that is playing on a speaker may be interrupted.",
+      "act": "Home",
+      "act_help": "Switch something at home",
+      "volume": "Set the volume",
+      "volume_note": "Speakers keep this volume afterwards. Music that is playing there may be interrupted.",
+      "brightness": "Set the brightness",
+      "brightness_note": "This applies when the light turns on."
+    },
+    "field": {
+      "color": "Color",
+      "target": "Which elements?",
+      "source": "From whom?",
+      "variant": "What exactly?",
+      "count": "How many times?",
+      "seconds": "How long?",
+      "sound": "Which sound?",
+      "speaker": "Where should it play?",
+      "icon": "Picture",
+      "thing": "What?",
+      "deed": "What should it do?",
+      "change": "What happens?",
+      "tint": "Which color?",
+      "volume": "Volume",
+      "brightness": "Brightness",
+      "when": "When?"
+    },
+    "action": {
+      "done": "Done",
+      "delete": "Delete",
+      "keep": "Keep",
+      "less": "Less",
+      "more": "More",
+      "left": "Move to the left",
+      "right": "Move to the right",
+      "cancel": "Cancel"
+    },
+    "error": {
+      "connection_lost": "The program has stopped because the Connect was gone.",
+      "unknown": "Something went wrong. Details are in the log of Home Assistant.",
+      "thing": "{thing} does not answer. The program goes on.",
+      "not_allowed": "You are not allowed to do that. Ask an adult.",
+      "offline": "Home Assistant cannot be reached right now."
+    },
+    "file": {
+      "unknown": "There is no program for this page in the file."
+    },
+    "home": {
+      "choose": "Choose",
+      "choose_help": "Choose what it should be",
+      "something": "A device",
+      "page": "On this page",
+      "this_page": "this page",
+      "nothing_shared": "There is nothing here yet. An adult can share things in the settings of the Connect: lamps, switches, doors, buttons or whole rooms."
+    },
+    "from": {
+      "track": "From the track",
+      "home": "From home"
+    },
+    "deed": {
+      "on": "On",
+      "off": "Off",
+      "toggle": "Toggle",
+      "color": "Color",
+      "start": "Start",
+      "open": "Open",
+      "close": "Close",
+      "stop": "Stop",
+      "press": "Press"
+    },
+    "change": {
+      "light_on": "turns on",
+      "light_off": "turns off",
+      "switch_on": "turns on",
+      "switch_off": "turns off",
+      "door_on": "opens",
+      "door_off": "closes",
+      "motion_on": "motion",
+      "motion_off": "all quiet",
+      "button_pressed": "pressed",
+      "fan_on": "turns on",
+      "fan_off": "turns off",
+      "cover_on": "opens",
+      "cover_off": "is closed",
+      "changed": "changes"
+    },
+    "tint": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink",
+      "white": "White"
+    },
+    "kind": {
+      "light": "Lights",
+      "switch": "Switches",
+      "fan": "Fans",
+      "cover": "Covers",
+      "scene": "Scenes",
+      "script": "Scripts",
+      "button": "Buttons",
+      "door": "Doors and windows",
+      "motion": "Motion",
+      "speaker": "Speakers"
+    },
+    "find": {
+      "text": "Search",
+      "more": "{count} more. Search for the name.",
+      "nothing": "Nothing found"
+    },
+    "mute": {
+      "on": "Turn off the sound on this device",
+      "off": "Turn on the sound on this device",
+      "silent": "The page plays no more sounds on this device.",
+      "loud": "The page plays sounds on this device again."
+    },
+    "clock": {
+      "open": "Show the times",
+      "running": "running",
+      "last": "last time",
+      "record": "new record",
+      "none": "no time yet",
+      "best": "Record",
+      "average": "Average",
+      "count": "Number of times",
+      "latest": "The latest times",
+      "none_help": "Nothing was measured yet. Start the program and let a marble roll.",
+      "always": "Every time",
+      "on_record": "Only after a new record",
+      "clear": "Clear the times",
+      "clear_question": "Clear all times?",
+      "clear_help": "The record is gone then, too."
+    },
+    "stopwatch": {
+      "start": "The clock starts at: {what}",
+      "stop": "The clock stops at: {what}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "**Programs can use this if you share it:**\n\n- **Switch:** lights (`light`), switches (`switch`, `input_boolean`), fans (`fan`), shutters, blinds and awnings (`cover`), scenes (`scene`), scripts (`script`), buttons (`button`, `input_button`)\n- **Wait for:** lights, switches, fans, covers and buttons, and also remotes and doorbells (`event`), doors, windows and motion sensors (`binary_sensor`)\n- **Play sounds:** media players that can play files (`media_player`), so no Echo\n\nLocks, motorized doors and gates, heating, alarms, and buttons that restart or update something are left out. **This only works if Home Assistant knows them as such:** A door opener that is an ordinary button, switch or script there is included.",
+        "data": {
+          "all_things": "Share all of it",
+          "areas": "Share rooms",
+          "things": "Share individually",
+          "show_page": "Show the programming page",
+          "refresh_interval": "Refresh bridge mode every",
+          "resends": "Transmissions per signal"
+        },
+        "data_description": {
+          "all_things": "{count} entities at the moment, and new ones later. Hidden ones, and those that are only settings or diagnostics, are not included. Whoever uses the page can trigger all of it, also door openers, restarts and locks that are buttons, switches or scripts. If you have such things, better share rooms or individually.",
+          "areas": "All of it from these areas, and new ones later. Look at what is in the rooms first: This also includes door openers, restarts and locks that are buttons, switches or scripts.",
+          "things": "In addition to the rooms. Hidden ones can be chosen as well. Whoever opens the page Marble Run sees the names of all that is shared. If nothing is shared, the page is only about the track.",
+          "show_page": "The page Marble Run in the sidebar, where children build programs. With several Connects, it shows those that have this turned on. Nothing is lost when it is hidden: A running program continues, and automations can still start programs.",
+          "refresh_interval": "Elements that were switched on or woke up do not know about the bridge mode until it is refreshed. 0 turns refreshing off.",
+          "resends": "How often each signal is sent. More transmissions reach the elements more reliably, but take longer."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      },
+      "program": {
+        "name": "Program",
+        "state_attributes": {
+          "program": {
+            "name": "Name"
+          }
+        }
+      }
+    },
+    "button": {
+      "all_red": {
+        "name": "All elements red"
+      },
+      "all_green": {
+        "name": "All elements green"
+      },
+      "all_blue": {
+        "name": "All elements blue"
+      },
+      "starter_red": {
+        "name": "Starter red"
+      },
+      "starter_green": {
+        "name": "Starter green"
+      },
+      "starter_blue": {
+        "name": "Starter blue"
+      },
+      "switch_red": {
+        "name": "Switch red"
+      },
+      "switch_green": {
+        "name": "Switch green"
+      },
+      "switch_blue": {
+        "name": "Switch blue"
+      },
+      "lever_red": {
+        "name": "Lever red"
+      },
+      "lever_green": {
+        "name": "Lever green"
+      },
+      "lever_blue": {
+        "name": "Lever blue"
+      },
+      "sound_red": {
+        "name": "Sound red"
+      },
+      "sound_green": {
+        "name": "Sound green"
+      },
+      "sound_blue": {
+        "name": "Sound blue"
+      },
+      "cannon_red": {
+        "name": "Cannon red"
+      },
+      "cannon_green": {
+        "name": "Cannon green"
+      },
+      "cannon_blue": {
+        "name": "Cannon blue"
+      },
+      "cannon_low_shot_red": {
+        "name": "Cannon weak shot red"
+      },
+      "cannon_low_shot_green": {
+        "name": "Cannon weak shot green"
+      },
+      "cannon_low_shot_blue": {
+        "name": "Cannon weak shot blue"
+      }
+    },
+    "event": {
+      "any": {
+        "name": "Any element",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          },
+          "stone": {
+            "name": "Element",
+            "state": {
+              "trigger": "Trigger",
+              "finish": "Finish Trigger",
+              "remote": "Controller",
+              "starter": "Starter",
+              "color_sensor": "Color Detector",
+              "cannon": "Cannon",
+              "unknown": "Unknown element"
+            }
+          }
+        }
+      },
+      "trigger": {
+        "name": "Trigger",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      },
+      "finish": {
+        "name": "Finish Trigger",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      },
+      "remote": {
+        "name": "Controller",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      },
+      "starter": {
+        "name": "Starter",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue",
+              "pressed": "Pressed"
+            }
+          },
+          "color": {
+            "name": "Color",
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      },
+      "color_sensor": {
+        "name": "Color Detector",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue",
+              "silver": "Silver",
+              "gold": "Gold"
+            }
+          },
+          "color": {
+            "name": "Color",
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      },
+      "cannon": {
+        "name": "Cannon",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          },
+          "color": {
+            "name": "Color",
+            "state": {
+              "red": "Red",
+              "green": "Green",
+              "blue": "Blue"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "stopwatch": {
+        "name": "Stopwatch",
+        "state_attributes": {
+          "program": {
+            "name": "Program"
+          },
+          "row": {
+            "name": "Row"
+          },
+          "record": {
+            "name": "New record"
+          },
+          "best": {
+            "name": "Record"
+          },
+          "count": {
+            "name": "Number of times"
+          }
+        }
+      }
+    },
+    "switch": {
+      "bridge_mode": {
+        "name": "Bridge mode all"
+      },
+      "bridge_mode_red": {
+        "name": "Bridge mode red"
+      },
+      "bridge_mode_green": {
+        "name": "Bridge mode green"
+      },
+      "bridge_mode_blue": {
+        "name": "Bridge mode blue"
+      },
+      "connection": {
+        "name": "Connection"
+      }
+    }
+  },
+  "exceptions": {
+    "bridge_mode_failed": {
+      "message": "The bridge mode of {name} is saved, but could not be sent to the elements now. Home Assistant tries again later."
+    },
+    "invalid_program": {
+      "message": "This program does not fit. It may be damaged or come from a newer version."
+    },
+    "no_program_with_name": {
+      "message": "{name} has no program called “{program}”."
+    },
+    "not_connected": {
+      "message": "{name} is not connected."
+    },
+    "programs_not_saved": {
+      "message": "The programs of {name} could not be saved."
+    },
+    "send_failed": {
+      "message": "The signal could not be sent through {name}."
+    },
+    "several_programs_with_name": {
+      "message": "{name} has several programs called “{program}”. Give them different names."
+    },
+    "thing_missing": {
+      "message": "“{program}” needs something at home that is missing or not shared. Tap the blocks with the question mark."
+    },
+    "too_many_programs": {
+      "message": "There are already {count} programs. Delete one first."
+    },
+    "row_not_tappable": {
+      "message": "This row cannot be started on its own."
+    },
+    "unknown_program": {
+      "message": "This program does not exist any more."
+    },
+    "not_loaded": {
+      "message": "This Connect is not ready yet, or it was removed."
+    }
+  },
+  "selector": {
+    "color": {
+      "options": {
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue"
+      }
+    },
+    "target": {
+      "options": {
+        "all": "All elements",
+        "starter": "Starter",
+        "switch": "Switch",
+        "lever": "Lever",
+        "sound": "Sound",
+        "cannon": "Cannon",
+        "cannon_low_shot": "Cannon, weak shot"
+      }
+    }
+  },
+  "services": {
+    "send_signal": {
+      "name": "Send signal",
+      "description": "Sends a signal to the elements of one color. The action ends when the whole series was sent.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "The Connect that sends the signal."
+        },
+        "target": {
+          "name": "Element",
+          "description": "The kind of element that should react."
+        },
+        "color": {
+          "name": "Color",
+          "description": "Only elements set to this color react."
+        },
+        "count": {
+          "name": "Count",
+          "description": "How many signals are sent, for example to release several marbles."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "The time between two signals of a series."
+        },
+        "resends": {
+          "name": "Transmissions",
+          "description": "How often each signal is sent. If empty, the option of the Connect applies."
+        }
+      },
+      "sections": {
+        "advanced": {
+          "name": "Advanced"
+        }
+      }
+    },
+    "start_program": {
+      "name": "Start program",
+      "description": "Starts a program from the page “Marble Run”. Each Connect runs one program at a time: another one that is running is stopped, and the same one starts over. The action does not wait for the end of the program.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "The Connect the program belongs to."
+        },
+        "program": {
+          "name": "Program",
+          "description": "The name of the program, as shown on the page “Marble Run”."
+        }
+      }
+    },
+    "stop_program": {
+      "name": "Stop program",
+      "description": "Stops the program that is running. If none is running, nothing happens.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "The Connect whose program stops."
+        }
+      }
+    }
+  }
+}

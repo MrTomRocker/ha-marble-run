@@ -1,0 +1,143 @@
+{
+  "entity": {
+    "button": {
+      "all_red": {
+        "default": "mdi:dots-hexagon"
+      },
+      "all_green": {
+        "default": "mdi:dots-hexagon"
+      },
+      "all_blue": {
+        "default": "mdi:dots-hexagon"
+      },
+      "starter_red": {
+        "default": "mdi:ray-start-arrow"
+      },
+      "starter_green": {
+        "default": "mdi:ray-start-arrow"
+      },
+      "starter_blue": {
+        "default": "mdi:ray-start-arrow"
+      },
+      "switch_red": {
+        "default": "mdi:directions-fork"
+      },
+      "switch_green": {
+        "default": "mdi:directions-fork"
+      },
+      "switch_blue": {
+        "default": "mdi:directions-fork"
+      },
+      "lever_red": {
+        "default": "mdi:seesaw"
+      },
+      "lever_green": {
+        "default": "mdi:seesaw"
+      },
+      "lever_blue": {
+        "default": "mdi:seesaw"
+      },
+      "sound_red": {
+        "default": "mdi:volume-high"
+      },
+      "sound_green": {
+        "default": "mdi:volume-high"
+      },
+      "sound_blue": {
+        "default": "mdi:volume-high"
+      },
+      "cannon_red": {
+        "default": "mdi:motion"
+      },
+      "cannon_green": {
+        "default": "mdi:motion"
+      },
+      "cannon_blue": {
+        "default": "mdi:motion"
+      },
+      "cannon_low_shot_red": {
+        "default": "mdi:motion-outline"
+      },
+      "cannon_low_shot_green": {
+        "default": "mdi:motion-outline"
+      },
+      "cannon_low_shot_blue": {
+        "default": "mdi:motion-outline"
+      }
+    },
+    "event": {
+      "any": {
+        "default": "mdi:dots-hexagon"
+      },
+      "trigger": {
+        "default": "mdi:tunnel-outline"
+      },
+      "finish": {
+        "default": "mdi:flag-checkered"
+      },
+      "remote": {
+        "default": "mdi:hexagon-multiple"
+      },
+      "starter": {
+        "default": "mdi:ray-start-arrow"
+      },
+      "color_sensor": {
+        "default": "mdi:eyedropper"
+      },
+      "cannon": {
+        "default": "mdi:motion"
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "default": "mdi:chip"
+      }
+    },
+    "switch": {
+      "bridge_mode": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "bridge_mode_red": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "bridge_mode_green": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "bridge_mode_blue": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "connection": {
+        "default": "mdi:bluetooth-off",
+        "state": {
+          "on": "mdi:bluetooth-connect"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_signal": {
+      "service": "mdi:broadcast",
+      "sections": {
+        "advanced": "mdi:tune"
+      }
+    },
+    "start_program": {
+      "service": "mdi:play"
+    },
+    "stop_program": {
+      "service": "mdi:stop"
+    }
+  }
+}

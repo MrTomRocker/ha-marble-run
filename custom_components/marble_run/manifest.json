@@ -1,0 +1,35 @@
+{
+  "domain": "marble_run",
+  "name": "Marble Run for GraviTrax Connect",
+  "after_dependencies": [
+    "frontend",
+    "panel_custom"
+  ],
+  "bluetooth": [
+    {
+      "local_name": "GravitraxConnect",
+      "connectable": true
+    }
+  ],
+  "categories": [
+    "media_entertainment.gaming"
+  ],
+  "codeowners": [
+    "@MrTomRocker"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
+  "dependencies": [
+    "bluetooth_adapters",
+    "http",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/MrTomRocker/ha-marble-run",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MrTomRocker/ha-marble-run/issues",
+  "requirements": [],
+  "version": "0.0.0"
+}

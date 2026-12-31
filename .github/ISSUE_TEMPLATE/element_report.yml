@@ -1,0 +1,57 @@
+name: Element report
+description: Tell us whether one of your POWER elements works
+labels: ["element"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Only a few elements could be tested for real so far. It helps just as much to hear that everything works.
+
+        1. Turn the bridge mode off. Trigger the element once in each color and watch its event in Home Assistant.
+        2. If Home Assistant can control it, press its buttons, once in each color.
+        3. Turn *Bridge mode all* on and off again. Afterwards the element has to work with the others as before.
+  - type: dropdown
+    id: element
+    attributes:
+      label: Which element?
+      options:
+        - Starter
+        - Trigger
+        - Finish Trigger
+        - Controller
+        - Switch
+        - Lever
+        - Sound
+        - Color Detector
+        - Electric Cannon
+        - Another one
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Its event shows the right color in Home Assistant
+        - label: The buttons in Home Assistant control it
+        - label: It works as before after the bridge mode was on
+  - type: textarea
+    id: notes
+    attributes:
+      label: What does not work, or what surprised you?
+      description: |
+        For a Color Detector also: which channel it is set to, and what silver and gold marbles report.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of the integration, Home Assistant and the firmware of the Connect
+      placeholder: v0.1.0, 2026.12.4, firmware 16
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: |
+        Only if something does not work: enable debug logging for the integration, trigger the element again and attach the
+        file. Remove anything you do not want to be public.

@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  zip:
+    name: Attach integration zip
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag and manifest must agree
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(jq -r .version custom_components/marble_run/manifest.json)"
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match manifest version $version"
+            exit 1
+          fi
+      - name: Zip the integration
+        working-directory: custom_components/marble_run
+        run: zip -r "$GITHUB_WORKSPACE/marble_run.zip" . -x '*__pycache__*'
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: marble_run.zip

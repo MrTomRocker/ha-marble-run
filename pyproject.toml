@@ -1,0 +1,63 @@
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "ASYNC", # flake8-async
+    "B",     # flake8-bugbear
+    "BLE",   # flake8-blind-except
+    "C4",    # flake8-comprehensions
+    "D",     # pydocstyle (docstrings), like HA core
+    "E",     # pycodestyle errors
+    "F",     # pyflakes
+    "I",     # isort
+    "ICN",   # flake8-import-conventions
+    "PGH",   # pygrep-hooks
+    "RUF",   # ruff-specific rules
+    "SIM",   # flake8-simplify
+    "UP",    # pyupgrade
+    "W",     # pycodestyle warnings
+]
+ignore = [
+    "ASYNC109", # a timeout parameter is fine, it is passed on to bleak
+    "E501",     # line length is handled by the formatter
+    "RUF012",   # mutable class attrs: HA's _attr_ pattern is intentional
+    # Docstring rules HA core also disables (formatter conflicts / style choices)
+    "D202",
+    "D203",
+    "D213",
+    "D406",
+    "D407",
+    "D417",
+]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["custom_components", "tests"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+# respx imports httpx before pytest-homeassistant can replace it.
+addopts = "--strict-markers -p no:respx"
+
+[tool.coverage.run]
+branch = true
+source = ["custom_components/marble_run"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:", "\\.\\.\\.$"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+packages = ["custom_components.marble_run.core"]
+explicit_package_bases = true
+namespace_packages = true

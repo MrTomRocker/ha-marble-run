@@ -1,0 +1,759 @@
+{
+  "title": "Marble Run für GraviTrax Connect",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Möchtest du {name} einrichten?\n\nHome Assistant prüft jetzt die Verbindung. Lass den Connect eingeschaltet und schließe die GraviTrax-App, sie könnte die Verbindung belegen."
+      },
+      "user": {
+        "description": "Home Assistant prüft jetzt die Verbindung. Lass den Connect eingeschaltet und schließe die GraviTrax-App, sie könnte die Verbindung belegen.",
+        "data": {
+          "address": "Connect"
+        },
+        "data_description": {
+          "address": "Alle Connects in Reichweite, die noch nicht eingerichtet sind. Die letzten Zeichen stammen aus der Bluetooth-Adresse."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Verbindung ist fehlgeschlagen. Schalte den Connect ein, schließe die GraviTrax-App und versuche es noch einmal. Ein Bluetooth-Proxy braucht eine freie Verbindung.",
+      "unknown": "Unerwarteter Fehler. Einzelheiten stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Connect ist bereits eingerichtet.",
+      "already_in_progress": "Dieser Connect wird bereits eingerichtet.",
+      "no_devices_found": "Kein neuer Connect gefunden. Schalte ihn ein, schließe die GraviTrax-App und sorge dafür, dass ein Bluetooth-Adapter oder ein Proxy in Reichweite ist, der Verbindungen aufbauen kann."
+    }
+  },
+  "config_panel": {
+    "title": "Marble Run",
+    "menu": "Seitenleiste öffnen",
+    "heard": "{color} von: {source}",
+    "connection": {
+      "choose": "Connect auswählen",
+      "connected": "Verbunden",
+      "missing": "Nicht verbunden",
+      "disabled": "Verbindung aus",
+      "none": "Noch kein Connect",
+      "none_help": "Ein Erwachsener kann den Connect in den Einstellungen hinzufügen. Ist er schon eingerichtet, taucht er gleich hier auf.",
+      "missing_help": "Der Connect ist nicht da. Schalte ihn ein und warte einen Moment.",
+      "disabled_help": "Die Verbindung ist ausgeschaltet. Schalte beim Connect den Schalter „Verbindung“ ein.",
+      "running": "„{program}“ läuft",
+      "waiting": "„{program}“ wartet",
+      "waiting_help": "Der Connect ist weg. „{program}“ macht Pause und hält an, wenn er nicht gleich wiederkommt."
+    },
+    "programs": {
+      "new": "Neues Programm",
+      "new_name": "Mein Programm",
+      "empty": "Was soll deine Bahn machen?",
+      "empty_help": "Nimm ein Beispiel und ändere es, oder baue alles selbst."
+    },
+    "example": {
+      "empty": "Leeres Programm",
+      "empty_help": "Du legst jeden Baustein selbst.",
+      "laps": "Drei Runden",
+      "laps_help": "Nach dreimal Grün stellt sich der Switch um, danach rollt die nächste Kugel.",
+      "chain": "Staffellauf",
+      "chain_help": "Die nächste Kugel startet erst, wenn die letzte im Ziel ist.",
+      "fanfare": "Fanfare im Ziel",
+      "fanfare_help": "Jeder Trigger macht Pling, im Ziel spielt die Fanfare.",
+      "file": "Aus einer Datei",
+      "file_help": "Öffne ein Programm, das du gesichert oder bekommen hast.",
+      "time": "Zeit messen",
+      "time_help": "Vom Start bis ins Ziel. Bei jedem neuen Rekord spielt die Fanfare."
+    },
+    "editor": {
+      "name": "Name des Programms",
+      "picture": "Bild aussuchen",
+      "exclusive": "Steine hören nur auf mein Programm",
+      "shared": "Steine hören auch aufeinander",
+      "exclusive_help": "Gesperrte Steine blinken, solange das Programm läuft. Trigger melden dann nur, dass eine Kugel kommt. Was passiert, bestimmt dein Programm.",
+      "undo": "Rückgängig",
+      "copy": "Programm kopieren",
+      "copy_name": "{name} (Kopie)",
+      "delete": "Programm löschen",
+      "delete_question": "„{name}“ löschen?",
+      "running": "Läuft gerade",
+      "stop_first": "Halte das Programm zuerst an, dann kannst du es ändern.",
+      "start": "Los",
+      "stop": "Stopp",
+      "bin": "Zum Löschen hier ablegen",
+      "export": "Als Datei sichern",
+      "other_running": "Gerade läuft „{program}“. Es hält an, wenn du dieses hier startest.",
+      "copy_question": "Wohin soll die Kopie?",
+      "copied": "„{program}“ gibt es jetzt auch bei {connect}."
+    },
+    "row": {
+      "name": "Reihe {number}",
+      "add": "Noch eine Reihe",
+      "delete": "Reihe löschen",
+      "full": "In eine Reihe passen {count} Bausteine.",
+      "start": "Los",
+      "whenever": "Immer wenn",
+      "start_button": "Wenn das Programm startet",
+      "start_signal": "Immer wenn ein Signal kommt",
+      "start_tap": "Nur wenn du sie antippst",
+      "tap": "Antippen",
+      "play": "Reihe {number} starten",
+      "play_note": "Mit ▶ läuft die Reihe sofort, egal womit sie sonst beginnt.",
+      "key_note": "Die Taste {number} macht dasselbe.",
+      "repeat": "Am Ende wieder von vorn",
+      "again": "Wartet am Ende auf das nächste Signal",
+      "again_tap": "Wartet am Ende auf das nächste Antippen",
+      "add_stopwatch": "Noch eine Stoppuhr",
+      "from": "Von",
+      "to": "Bis",
+      "measures": "Misst immer wieder"
+    },
+    "sentence": {
+      "send": "Schicke {color} an: {target}",
+      "wait": "Warte auf {color} von: {source}",
+      "wait_many": "Warte auf {color} von: {source}, {count}-mal",
+      "pause": "Pause: {time}",
+      "sound": "Spiele den Klang: {sound}",
+      "sound_on": "Spiele auf {thing}: {sound}",
+      "start": "Beginnt, wenn das Programm startet",
+      "start_tap": "Beginnt, wenn du ▶ antippst",
+      "start_signal": "Immer wenn {color} kommt von: {source}",
+      "act": "{thing}: {deed}",
+      "change": "Warte auf {thing}: {change}",
+      "change_many": "Warte auf {thing}: {change}, {count}-mal",
+      "start_change": "Immer wenn {thing}: {change}",
+      "sound_volume": "{sound} mit {volume}",
+      "deed_brightness": "{deed}, {brightness} hell",
+      "part": "{whole} ({part})",
+      "stopwatch": "{start} → {stop}",
+      "on_record": "Bei neuem Rekord: {what}"
+    },
+    "color": {
+      "red": "Rot",
+      "green": "Grün",
+      "blue": "Blau",
+      "any": "Jede Farbe"
+    },
+    "target": {
+      "all": "Alle",
+      "starter": "Starter",
+      "switch": "Switch",
+      "lever": "Lever",
+      "sound": "Sound",
+      "cannon": "Cannon"
+    },
+    "source": {
+      "trigger": "Trigger",
+      "finish": "Finish Trigger",
+      "starter": "Starter",
+      "remote": "Controller",
+      "color_sensor": "Color Detector",
+      "cannon": "Cannon",
+      "any": "Egal wer",
+      "unknown": "Unbekannter Stein"
+    },
+    "variant": {
+      "of": "{element} ({variant})",
+      "starter": "Kugel rollt los",
+      "starter_pressed": "Knopf gedrückt",
+      "color_sensor": "Farbige Kugel",
+      "silver": "Silberkugel",
+      "gold": "Goldkugel",
+      "cannon": "Normaler Schuss",
+      "cannon_low_shot": "Schwacher Schuss"
+    },
+    "sound": {
+      "roll": "Rollen",
+      "clack": "Klackern",
+      "slide": "Rutsche",
+      "whoosh": "Sausen",
+      "cannon": "Kanone",
+      "boing": "Boing",
+      "bell": "Glocke",
+      "pling": "Pling",
+      "whistle": "Pfiff",
+      "laser": "Laser",
+      "drum": "Trommel",
+      "drumroll": "Wirbel",
+      "countdown": "Countdown",
+      "v8": "V8-Motor",
+      "race_car": "Rennwagen",
+      "race": "Autorennen",
+      "gears": "Vollgas",
+      "fanfare": "Fanfare",
+      "applause": "Applaus",
+      "oops": "Oje"
+    },
+    "picture": {
+      "track": "Kugelbahn",
+      "loop": "Looping",
+      "jump": "Sprung",
+      "spiral": "Strudel",
+      "tower": "Turm",
+      "chain": "Dominosteine",
+      "cannon": "Kanone",
+      "volcano": "Vulkan",
+      "magnet": "Magnet",
+      "stopwatch": "Stoppuhr",
+      "flag": "Zielflagge",
+      "trophy": "Pokal",
+      "disco": "Disco",
+      "rocket": "Rakete",
+      "star": "Stern",
+      "crown": "Krone",
+      "robot": "Roboter",
+      "ghost": "Gespenst",
+      "pirate": "Pirat",
+      "unicorn": "Einhorn",
+      "cat": "Katze",
+      "dog": "Hund",
+      "rabbit": "Hase",
+      "heart": "Herz"
+    },
+    "hand": {
+      "title": "Sofort ein Signal schicken",
+      "red": "Rot an alle schicken",
+      "green": "Grün an alle schicken",
+      "blue": "Blau an alle schicken"
+    },
+    "block": {
+      "title": "Bausteine",
+      "send": "Senden",
+      "send_help": "Steinen sagen, dass sie etwas tun sollen",
+      "wait": "Horchen",
+      "wait_help": "Warten, bis sich ein Stein meldet",
+      "pause": "Pause",
+      "pause_help": "Eine Weile nichts tun",
+      "sound": "Klang",
+      "sound_help": "Einen Klang abspielen",
+      "pause_note": "Signale, die während der Pause kommen, werden nicht gehört.",
+      "sound_note": "Der Klang kommt aus jedem Gerät, auf dem diese Seite offen ist.",
+      "muted_note": "Dieses Gerät ist stumm. Den Ton schaltest du oben auf der Seite wieder ein.",
+      "speaker_note": "Musik, die gerade auf einem Lautsprecher läuft, wird vielleicht unterbrochen.",
+      "act": "Zuhause",
+      "act_help": "Etwas im Haus schalten",
+      "volume": "Lautstärke festlegen",
+      "volume_note": "Lautsprecher bleiben danach so laut eingestellt. Musik, die dort gerade läuft, wird vielleicht unterbrochen.",
+      "brightness": "Helligkeit festlegen",
+      "brightness_note": "Das gilt, wenn das Licht dabei angeht."
+    },
+    "field": {
+      "color": "Farbe",
+      "target": "Welche Steine?",
+      "source": "Von wem?",
+      "variant": "Was genau?",
+      "count": "Wie oft?",
+      "seconds": "Wie lange?",
+      "sound": "Welcher Klang?",
+      "speaker": "Wo soll er spielen?",
+      "icon": "Bild",
+      "thing": "Was?",
+      "deed": "Was soll es tun?",
+      "change": "Was passiert?",
+      "tint": "Welche Farbe?",
+      "volume": "Lautstärke",
+      "brightness": "Helligkeit",
+      "when": "Wann?"
+    },
+    "action": {
+      "done": "Fertig",
+      "delete": "Löschen",
+      "keep": "Behalten",
+      "less": "Weniger",
+      "more": "Mehr",
+      "left": "Nach links schieben",
+      "right": "Nach rechts schieben",
+      "cancel": "Abbrechen"
+    },
+    "error": {
+      "connection_lost": "Das Programm hat angehalten, weil der Connect weg war.",
+      "unknown": "Da ist etwas schiefgegangen. Einzelheiten stehen im Protokoll von Home Assistant.",
+      "thing": "{thing} antwortet nicht. Das Programm läuft weiter.",
+      "not_allowed": "Das darfst du nicht. Frag einen Erwachsenen.",
+      "offline": "Home Assistant ist gerade nicht erreichbar."
+    },
+    "file": {
+      "unknown": "In dieser Datei ist kein Programm für die Kugelbahn."
+    },
+    "home": {
+      "choose": "Aussuchen",
+      "choose_help": "Suche aus, was es sein soll",
+      "something": "Ein Gerät",
+      "page": "Auf dieser Seite",
+      "this_page": "dieser Seite",
+      "nothing_shared": "Hier gibt es noch nichts. Ein Erwachsener kann in den Einstellungen des Connect etwas freigeben: Lampen, Schalter, Türen, Knöpfe oder ganze Räume."
+    },
+    "from": {
+      "track": "Von der Bahn",
+      "home": "Von zuhause"
+    },
+    "deed": {
+      "on": "An",
+      "off": "Aus",
+      "toggle": "Umschalten",
+      "color": "Farbe",
+      "start": "Starten",
+      "open": "Auf",
+      "close": "Zu",
+      "stop": "Stopp",
+      "press": "Drücken"
+    },
+    "change": {
+      "light_on": "geht an",
+      "light_off": "geht aus",
+      "switch_on": "geht an",
+      "switch_off": "geht aus",
+      "door_on": "geht auf",
+      "door_off": "geht zu",
+      "motion_on": "Bewegung",
+      "motion_off": "alles ruhig",
+      "button_pressed": "gedrückt",
+      "fan_on": "geht an",
+      "fan_off": "geht aus",
+      "cover_on": "geht auf",
+      "cover_off": "ist zu",
+      "changed": "ändert sich"
+    },
+    "tint": {
+      "red": "Rot",
+      "orange": "Orange",
+      "yellow": "Gelb",
+      "green": "Grün",
+      "blue": "Blau",
+      "purple": "Lila",
+      "pink": "Rosa",
+      "white": "Weiß"
+    },
+    "kind": {
+      "light": "Lampen",
+      "switch": "Schalter",
+      "fan": "Ventilatoren",
+      "cover": "Rollläden",
+      "scene": "Szenen",
+      "script": "Skripte",
+      "button": "Knöpfe",
+      "door": "Türen und Fenster",
+      "motion": "Bewegung",
+      "speaker": "Lautsprecher"
+    },
+    "find": {
+      "text": "Suchen",
+      "more": "Noch {count} mehr. Suche nach dem Namen.",
+      "nothing": "Nichts gefunden"
+    },
+    "mute": {
+      "on": "Ton auf diesem Gerät ausschalten",
+      "off": "Ton auf diesem Gerät einschalten",
+      "silent": "Auf diesem Gerät spielt die Seite keine Klänge mehr.",
+      "loud": "Auf diesem Gerät spielt die Seite wieder Klänge."
+    },
+    "clock": {
+      "open": "Zeiten zeigen",
+      "running": "läuft",
+      "last": "letzte Zeit",
+      "record": "neuer Rekord",
+      "none": "noch keine Zeit",
+      "best": "Rekord",
+      "average": "Im Schnitt",
+      "count": "So oft gemessen",
+      "latest": "Die letzten Zeiten",
+      "none_help": "Noch ist nichts gemessen. Starte das Programm und lass eine Kugel rollen.",
+      "always": "Jedes Mal",
+      "on_record": "Nur bei neuem Rekord",
+      "clear": "Zeiten löschen",
+      "clear_question": "Alle Zeiten löschen?",
+      "clear_help": "Der Rekord ist dann auch weg."
+    },
+    "stopwatch": {
+      "start": "Die Uhr läuft los bei: {what}",
+      "stop": "Die Uhr hält an bei: {what}"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "**Das können Programme benutzen, wenn du es freigibst:**\n\n- **Schalten:** Lampen (`light`), Schalter (`switch`, `input_boolean`), Ventilatoren (`fan`), Rollläden, Jalousien und Markisen (`cover`), Szenen (`scene`), Skripte (`script`), Knöpfe (`button`, `input_button`)\n- **Darauf warten:** Lampen, Schalter, Ventilatoren, Rollläden und Knöpfe, dazu Taster und Klingeln (`event`), Türen, Fenster und Bewegungsmelder (`binary_sensor`)\n- **Klänge abspielen:** Mediaplayer, die Dateien abspielen können (`media_player`), also kein Echo\n\nNicht dabei sind Schlösser, Türen und Tore mit Motor, Heizung, Alarmanlagen und Knöpfe, die etwas neu starten oder aktualisieren. **Das gilt nur, wenn Home Assistant sie als solche kennt:** Ein Türöffner, der dort ein gewöhnlicher Knopf, Schalter oder ein Skript ist, gehört dazu.",
+        "data": {
+          "all_things": "Alles davon freigeben",
+          "areas": "Räume freigeben",
+          "things": "Einzeln freigeben",
+          "show_page": "Programmierseite anzeigen",
+          "refresh_interval": "Bridge-Modus auffrischen alle",
+          "resends": "Aussendungen je Signal"
+        },
+        "data_description": {
+          "all_things": "Zurzeit {count} Entities, und später auch neue. Ausgeblendete und solche, die nur Einstellungen oder Diagnose sind, gehören nicht dazu. Wer die Seite benutzt, kann alles davon auslösen, auch Türöffner, Neustarts und Sperren, die Knöpfe, Schalter oder Skripte sind. Gibt es so etwas bei dir, gib lieber Räume oder einzeln frei.",
+          "areas": "Alles davon aus diesen Bereichen, und später auch neue. Sieh vorher nach, was in den Räumen ist: Auch hier gehören Türöffner, Neustarts und Sperren dazu, die Knöpfe, Schalter oder Skripte sind.",
+          "things": "Kommt zu den Räumen dazu. Auch Ausgeblendete lassen sich wählen. Wer die Seite „Marble Run“ öffnet, sieht die Namen von allem, was freigegeben ist. Ist nichts freigegeben, geht es dort nur um die Bahn.",
+          "show_page": "Die Seite „Marble Run“ in der Seitenleiste, auf der Kinder Programme bauen. Bei mehreren Connects zeigt sie die, bei denen das eingeschaltet ist. Beim Ausblenden geht nichts verloren: Ein laufendes Programm läuft weiter, und Automationen können Programme weiter starten.",
+          "refresh_interval": "Neu eingeschaltete oder aufgewachte Steine kennen den Bridge-Modus erst nach dem nächsten Auffrischen. 0 schaltet das Auffrischen aus.",
+          "resends": "Wie oft jedes Signal gesendet wird. Mehr Aussendungen kommen zuverlässiger an, dauern aber länger."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbunden"
+      },
+      "program": {
+        "name": "Programm",
+        "state_attributes": {
+          "program": {
+            "name": "Name"
+          }
+        }
+      }
+    },
+    "button": {
+      "all_red": {
+        "name": "Alle Steine rot"
+      },
+      "all_green": {
+        "name": "Alle Steine grün"
+      },
+      "all_blue": {
+        "name": "Alle Steine blau"
+      },
+      "starter_red": {
+        "name": "Starter rot"
+      },
+      "starter_green": {
+        "name": "Starter grün"
+      },
+      "starter_blue": {
+        "name": "Starter blau"
+      },
+      "switch_red": {
+        "name": "Switch rot"
+      },
+      "switch_green": {
+        "name": "Switch grün"
+      },
+      "switch_blue": {
+        "name": "Switch blau"
+      },
+      "lever_red": {
+        "name": "Lever rot"
+      },
+      "lever_green": {
+        "name": "Lever grün"
+      },
+      "lever_blue": {
+        "name": "Lever blau"
+      },
+      "sound_red": {
+        "name": "Sound rot"
+      },
+      "sound_green": {
+        "name": "Sound grün"
+      },
+      "sound_blue": {
+        "name": "Sound blau"
+      },
+      "cannon_red": {
+        "name": "Cannon rot"
+      },
+      "cannon_green": {
+        "name": "Cannon grün"
+      },
+      "cannon_blue": {
+        "name": "Cannon blau"
+      },
+      "cannon_low_shot_red": {
+        "name": "Cannon schwacher Schuss rot"
+      },
+      "cannon_low_shot_green": {
+        "name": "Cannon schwacher Schuss grün"
+      },
+      "cannon_low_shot_blue": {
+        "name": "Cannon schwacher Schuss blau"
+      }
+    },
+    "event": {
+      "any": {
+        "name": "Beliebiger Stein",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          },
+          "stone": {
+            "name": "Stein",
+            "state": {
+              "trigger": "Trigger",
+              "finish": "Finish Trigger",
+              "remote": "Controller",
+              "starter": "Starter",
+              "color_sensor": "Color Detector",
+              "cannon": "Cannon",
+              "unknown": "Unbekannter Stein"
+            }
+          }
+        }
+      },
+      "trigger": {
+        "name": "Trigger",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      },
+      "finish": {
+        "name": "Finish Trigger",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      },
+      "remote": {
+        "name": "Controller",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      },
+      "starter": {
+        "name": "Starter",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau",
+              "pressed": "Gedrückt"
+            }
+          },
+          "color": {
+            "name": "Farbe",
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      },
+      "color_sensor": {
+        "name": "Color Detector",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau",
+              "silver": "Silber",
+              "gold": "Gold"
+            }
+          },
+          "color": {
+            "name": "Farbe",
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      },
+      "cannon": {
+        "name": "Cannon",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          },
+          "color": {
+            "name": "Farbe",
+            "state": {
+              "red": "Rot",
+              "green": "Grün",
+              "blue": "Blau"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "stopwatch": {
+        "name": "Stoppuhr",
+        "state_attributes": {
+          "program": {
+            "name": "Programm"
+          },
+          "row": {
+            "name": "Reihe"
+          },
+          "record": {
+            "name": "Neuer Rekord"
+          },
+          "best": {
+            "name": "Rekord"
+          },
+          "count": {
+            "name": "Anzahl"
+          }
+        }
+      }
+    },
+    "switch": {
+      "bridge_mode": {
+        "name": "Bridge-Modus alle"
+      },
+      "bridge_mode_red": {
+        "name": "Bridge-Modus rot"
+      },
+      "bridge_mode_green": {
+        "name": "Bridge-Modus grün"
+      },
+      "bridge_mode_blue": {
+        "name": "Bridge-Modus blau"
+      },
+      "connection": {
+        "name": "Verbindung"
+      }
+    }
+  },
+  "exceptions": {
+    "bridge_mode_failed": {
+      "message": "Der Bridge-Modus von {name} ist gespeichert, ließ sich aber gerade nicht an die Steine senden. Home Assistant versucht es später erneut."
+    },
+    "invalid_program": {
+      "message": "Dieses Programm passt nicht. Vielleicht ist es beschädigt oder kommt von einer neueren Version."
+    },
+    "no_program_with_name": {
+      "message": "{name} hat kein Programm namens „{program}“."
+    },
+    "not_connected": {
+      "message": "{name} ist nicht verbunden."
+    },
+    "programs_not_saved": {
+      "message": "Die Programme von {name} ließen sich nicht speichern."
+    },
+    "send_failed": {
+      "message": "Das Signal ließ sich über {name} nicht senden."
+    },
+    "several_programs_with_name": {
+      "message": "{name} hat mehrere Programme namens „{program}“. Gib ihnen verschiedene Namen."
+    },
+    "thing_missing": {
+      "message": "„{program}“ braucht etwas von zuhause, das fehlt oder nicht freigegeben ist. Tippe auf die Bausteine mit dem Fragezeichen."
+    },
+    "too_many_programs": {
+      "message": "Es gibt schon {count} Programme. Lösche zuerst eines."
+    },
+    "row_not_tappable": {
+      "message": "Diese Reihe lässt sich nicht einzeln starten."
+    },
+    "unknown_program": {
+      "message": "Dieses Programm gibt es nicht mehr."
+    },
+    "not_loaded": {
+      "message": "Dieser Connect ist noch nicht bereit, oder er wurde entfernt."
+    }
+  },
+  "selector": {
+    "color": {
+      "options": {
+        "red": "Rot",
+        "green": "Grün",
+        "blue": "Blau"
+      }
+    },
+    "target": {
+      "options": {
+        "all": "Alle Steine",
+        "starter": "Starter",
+        "switch": "Switch",
+        "lever": "Lever",
+        "sound": "Sound",
+        "cannon": "Cannon",
+        "cannon_low_shot": "Cannon, schwacher Schuss"
+      }
+    }
+  },
+  "services": {
+    "send_signal": {
+      "name": "Signal senden",
+      "description": "Sendet ein Signal an die Steine einer Farbe. Die Aktion endet, wenn die ganze Serie gesendet ist.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "Der Connect, der das Signal sendet."
+        },
+        "target": {
+          "name": "Steinart",
+          "description": "Die Steinart, die reagieren soll."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Nur Steine, die auf diese Farbe gestellt sind, reagieren."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Wie viele Signale gesendet werden, zum Beispiel um mehrere Kugeln freizugeben."
+        },
+        "interval": {
+          "name": "Abstand",
+          "description": "Die Zeit zwischen zwei Signalen einer Serie."
+        },
+        "resends": {
+          "name": "Aussendungen",
+          "description": "Wie oft jedes Signal gesendet wird. Bleibt das Feld leer, gilt die Einstellung des Connect."
+        }
+      },
+      "sections": {
+        "advanced": {
+          "name": "Erweitert"
+        }
+      }
+    },
+    "start_program": {
+      "name": "Programm starten",
+      "description": "Startet ein Programm von der Seite „Marble Run“. Je Connect läuft immer nur ein Programm: Ein anderes, das gerade läuft, wird angehalten, dasselbe beginnt von vorn. Die Aktion wartet nicht auf das Ende des Programms.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "Der Connect, zu dem das Programm gehört."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Der Name des Programms, wie er auf der Seite „Marble Run“ steht."
+        }
+      }
+    },
+    "stop_program": {
+      "name": "Programm anhalten",
+      "description": "Hält das laufende Programm an. Läuft keines, passiert nichts.",
+      "fields": {
+        "device_id": {
+          "name": "Connect",
+          "description": "Der Connect, dessen Programm anhält."
+        }
+      }
+    }
+  }
+}
