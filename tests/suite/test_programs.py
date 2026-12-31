@@ -1017,6 +1017,49 @@ async def test_sidebar_icon(
     assert await hass.config_entries.async_unload(entry.entry_id)
 
 
+async def test_icons_go_with_the_last_connect(
+    hass: HomeAssistant,
+    connect: FakeConnect,
+    entry: MockConfigEntry,
+    modules: UrlManager,
+) -> None:
+    """Browsers load the file with the icons only while there is a Connect."""
+    hass.set_state(CoreState.not_running)
+    other = MockConfigEntry(
+        domain=DOMAIN, unique_id=OTHER_ADDRESS, data={CONF_ADDRESS: OTHER_ADDRESS}
+    )
+    other.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    (url,) = modules.urls
+
+    def icon() -> str | None:
+        return hass.data[DATA_PANELS][panel.PANEL_URL].sidebar_icon
+
+    assert icon() == panel.OWN_ICONS[False]
+    hass.set_state(CoreState.running)
+    await hass.config_entries.async_remove(other.entry_id)
+    assert modules.urls == {url}
+
+    # A reload must not leave a gap, nor change the icon.
+    changes: list[str] = []
+    modules._on_change = lambda change, _: changes.append(change)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    assert (changes, icon()) == ([], panel.OWN_ICONS[False])
+
+    await hass.config_entries.async_set_disabled_by(
+        entry.entry_id, ConfigEntryDisabler.USER
+    )
+    assert not modules.urls
+    # Browsers that were opened meanwhile do not know the own icons.
+    await hass.config_entries.async_set_disabled_by(entry.entry_id, None)
+    assert modules.urls == {url}
+    assert icon() == panel.COMMON_ICONS[False]
+
+    await hass.config_entries.async_remove(entry.entry_id)
+    assert not modules.urls
+    assert changes == ["removed", "added", "removed"]
+
+
 @pytest.mark.usefixtures("modules")
 async def test_hidden_page(
     hass: HomeAssistant,

@@ -39,12 +39,6 @@ async def async_setup_panel(hass: HomeAssistant) -> None:
     await hass.http.async_register_static_paths(
         [StaticPathConfig(STATIC_URL, str(FOLDER))]
     )
-    # Browsers get the file with the icons only when they load Home Assistant. If the
-    # integration is new, those that are open would show nothing until then.
-    new = hass.state is CoreState.running
-    hass.data[_ICONS] = COMMON_ICONS if new else OWN_ICONS
-    if "frontend" in hass.config.components:
-        frontend.add_extra_js_url(hass, _url(hass, ICONS))
 
 
 def _url(hass: HomeAssistant, file: str) -> str:
@@ -82,6 +76,15 @@ async def async_update_panel(hass: HomeAssistant) -> None:
         hass, hass.config.language, "config_panel", [DOMAIN]
     )
     # Not before the texts are there: another Connect or a changed option may be faster.
+    # One that is only being reloaded still counts: browsers that load Home Assistant
+    # meanwhile need the icons too.
+    in_use = bool(
+        hass.config_entries.async_entries(
+            DOMAIN, include_ignore=False, include_disabled=False
+        )
+    )
+    if in_use and _ICONS not in hass.data:
+        _async_add_icons(hass)
     wanted = any(
         async_is_on_page(entry)
         for entry in hass.config_entries.async_entries(DOMAIN)
@@ -94,6 +97,17 @@ async def async_update_panel(hass: HomeAssistant) -> None:
         _async_update_icon(hass)
     else:
         await _async_show(hass, texts[key])
+    if not in_use and hass.data.pop(_ICONS, None):
+        frontend.remove_extra_js_url(hass, _url(hass, ICONS))
+
+
+@callback
+def _async_add_icons(hass: HomeAssistant) -> None:
+    # Browsers get the file with the icons only when they load Home Assistant. If the
+    # first Connect is new, those that are open would show nothing until then.
+    new = hass.state is CoreState.running
+    hass.data[_ICONS] = COMMON_ICONS if new else OWN_ICONS
+    frontend.add_extra_js_url(hass, _url(hass, ICONS))
 
 
 async def _async_show(hass: HomeAssistant, title: str) -> None:

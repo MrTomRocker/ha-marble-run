@@ -77,6 +77,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: GravitraxConfigEntry) -
     """
     await SettingsStore(hass, entry.entry_id).async_remove()
     await async_remove_programs(hass, entry.entry_id)
+    await async_update_panel(hass)
     bluetooth.async_rediscover_address(hass, entry.data[CONF_ADDRESS])
 
 
