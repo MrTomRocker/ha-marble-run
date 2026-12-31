@@ -31,5 +31,11 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - name: Install Home Assistant and the test helpers
         run: uv pip install --system "pytest-homeassistant[bluetooth]${{ matrix.spec }}" pytest-cov
+      # The voice examples in the docs are tested too. Home Assistant installs this at
+      # run time, so the versions come from the Home Assistant that was just installed.
+      - name: Install what voice control needs
+        run: |
+          jq -r '.requirements[]' "$(python -c 'import homeassistant; print(homeassistant.__path__[0])')/components/conversation/manifest.json" \
+            | xargs uv pip install --system
       - name: pytest
         run: python -m pytest -q --cov --cov-report=term-missing

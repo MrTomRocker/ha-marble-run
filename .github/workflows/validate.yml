@@ -28,10 +28,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
       - uses: astral-sh/setup-uv@v7
       - name: Ruff check
         run: uvx ruff check .
       - name: Ruff format
         run: uvx ruff format --check .
+      # Without Home Assistant, mypy knows none of its types.
+      - name: Install Home Assistant
+        run: uv pip install --system "pytest-homeassistant[bluetooth]" mypy
       - name: mypy
-        run: uvx --python 3.14 --with bleak --with bleak-retry-connector mypy
+        run: python -m mypy

@@ -58,6 +58,6 @@ exclude_also = ["if TYPE_CHECKING:", "\\.\\.\\.$"]
 [tool.mypy]
 python_version = "3.14"
 strict = true
-packages = ["custom_components.marble_run.core"]
+packages = ["custom_components.marble_run"]
 explicit_package_bases = true
 namespace_packages = true

@@ -35,11 +35,12 @@ You need Python 3.14 and [uv](https://docs.astral.sh/uv/). A Connect is not nece
 uv venv --python 3.14
 source .venv/bin/activate
 uv pip install "pytest-homeassistant[bluetooth]" pytest-cov ruff mypy
+uv pip install hassil home-assistant-intents gazetteer-matcher   # for the voice examples
 
 python -m pytest -q     # all tests
 ruff check .            # lint
 ruff format .           # format
-python -m mypy          # types, only core/
+python -m mypy          # types
 ```
 
 These checks also run for every pull request, against the oldest supported and the latest Home Assistant.
