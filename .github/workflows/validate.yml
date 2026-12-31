@@ -36,6 +36,8 @@ jobs:
         run: uvx ruff check .
       - name: Ruff format
         run: uvx ruff format --check .
+      - name: JavaScript of the programming page
+        run: for f in custom_components/marble_run/frontend/*.js; do node --check "$f"; done
       # Without Home Assistant, mypy knows none of its types.
       - name: Install Home Assistant
         run: uv pip install --system "pytest-homeassistant[bluetooth]" mypy

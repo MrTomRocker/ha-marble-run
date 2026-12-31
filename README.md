@@ -1,8 +1,10 @@
 # Marble Run for GraviTrax Connect
 
 [![Release](https://img.shields.io/github/release/MrTomRocker/ha-marble-run?include_prereleases=&sort=semver&color=blue)](https://github.com/MrTomRocker/ha-marble-run/releases)
-[![Tests](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml/badge.svg)](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](#credits-and-license)
+[![Issues](https://img.shields.io/github/issues/MrTomRocker/ha-marble-run)](https://github.com/MrTomRocker/ha-marble-run/issues)
+[![Downloads](https://img.shields.io/github/downloads/MrTomRocker/ha-marble-run/total)](https://github.com/MrTomRocker/ha-marble-run/releases)
+[![Tests](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml/badge.svg)](https://github.com/MrTomRocker/ha-marble-run/actions/workflows/tests.yml)
 
 <div align="center">
   <img width="100%" alt="Marble Run for GraviTrax Connect, a Home Assistant integration: your marble run joins your smart home, both ways. Marble, signal, Home Assistant, disco!" src="https://raw.githubusercontent.com/MrTomRocker/ha-marble-run/main/assets/banner.png">

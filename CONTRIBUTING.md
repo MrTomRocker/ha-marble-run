@@ -62,6 +62,8 @@ These checks also run for every pull request, against the oldest supported and t
 
 ### Pull requests
 
+- Create your branch from `dev`, and open the pull request against `dev`. `main` is what has been released or is about to be.
+- Start the title with `feat:`, `fix:`, `docs:`, `refactor:` or `ci:`. The changelog is sorted by it.
 - Keep a pull request to one topic and add a test for what you change.
 - Examples in the README and in `docs/` are tested: Home Assistant has to accept them, and their entities have to exist.
 - Texts live in `translations/`. Add them in English and German; a test compares the two.
