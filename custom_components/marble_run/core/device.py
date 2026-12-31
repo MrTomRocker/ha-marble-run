@@ -23,7 +23,7 @@ from .protocol import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# Both values are provisional until they were tried on real elements.
+# Proven with a real Connect and a Cannon. The options can change both.
 DEFAULT_RESENDS = 3
 DEFAULT_REFRESH_INTERVAL = 2.0
 
