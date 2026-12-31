@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you! Only a few elements could be tested for real so far. It helps just as much to hear that everything works.
+        Thank you! Many elements could only be tried with an emulated Connect so far. It helps just as much to hear that everything works.
 
         1. Turn the bridge mode off. Trigger the element once in each color and watch its event in Home Assistant.
         2. If Home Assistant can control it, press its buttons, once in each color.

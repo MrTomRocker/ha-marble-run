@@ -1,12 +1,12 @@
 # Contributing
 
-Bug reports, ideas and pull requests are welcome. Recordings of real elements help the most: much of what the integration
-knows about them was never checked on hardware.
+Bug reports, ideas and pull requests are welcome. Reports about real elements help the most: many of them could only
+be tried with an emulated Connect so far.
 
 ## Trying a known element
 
-The [README](README.md#supported-elements) lists which elements were tested for real. If you have one of the others, fill in
-the [element report](https://github.com/MrTomRocker/ha-marble-run/issues/new?template=element_report.yml). It tells
+The [README](README.md#supported-elements) lists the elements that still need testers. If you have one of them, fill
+in the [element report](https://github.com/MrTomRocker/ha-marble-run/issues/new?template=element_report.yml). It tells
 you what to try.
 
 ## Recording an unknown element

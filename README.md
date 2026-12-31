@@ -21,10 +21,6 @@
 *Connect* over Bluetooth, without the app and without the cloud. Every signal on the track can start something at home,
 and everything at home can release marbles, flip switches and fire the Cannon.
 
-> [!IMPORTANT]
-> **This is an early version.** The Connect and the Cannon were tested for real, all other elements only with an
-> emulated Connect so far, see [Supported elements](#supported-elements).
-
 This is an unofficial project, not affiliated with or endorsed by Ravensburger. GraviTrax is a trademark of
 Ravensburger.
 
@@ -161,16 +157,17 @@ three by default.
 
 ### Marketplace
 
-The integration is not in the Marketplace catalog yet. Add it as a custom repository:
-
-1. Go to **Settings → Marketplace**, open the menu with the three dots and choose **Custom repositories**.
-2. Choose to add one, enter the GitHub link `https://github.com/MrTomRocker/ha-marble-run` and choose the type
-   **Integration**. The Marketplace may ask you to connect to GitHub first.
-3. Open **Marble Run for GraviTrax Connect** and choose **Install**.
+1. Go to **Settings → Marketplace** and search for *Marble Run*.
+2. Open **Marble Run for GraviTrax Connect** and choose **Install**.
 
 You can use it right away. Home Assistant asks for a restart only after updates.
 
 [![Open this repository in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MrTomRocker&repository=ha-marble-run&category=integration)
+
+**Not found?** Then it is not in the catalog of the Marketplace yet. Use the button above, or add it as a custom
+repository: open the menu with the three dots, choose **Custom repositories**, enter the link
+`https://github.com/MrTomRocker/ha-marble-run` and choose the type **Integration**. The Marketplace may ask you to
+connect to GitHub first.
 
 ### By hand
 
@@ -264,22 +261,24 @@ locked: Start Home Assistant and let the Connect connect, then turn *Bridge mode
 
 ## Supported elements
 
-| Element | Reports to Home Assistant | Can be controlled | Tested for real | Notes |
+| Element | Reports to Home Assistant | Can be controlled | On a real track | Notes |
 |---|---|---|---|---|
-| Connect | battery, firmware | – | yes, firmware 16 | the connection to all others |
-| Electric Cannon | yes | yes | yes | also with a weak shot |
-| Starter | yes | yes | not yet | also reports when it releases a marble |
-| Trigger | yes | – | not yet | |
-| Finish Trigger | yes | – | not yet | |
-| Controller | yes | – | not yet | |
-| Switch | – | yes | not yet | |
-| Lever | – | yes | not yet | only when it is set to a color |
-| Sound | – | yes | not yet | plays a sound of its own choice; which one cannot be selected |
-| Color Detector | yes | – | not yet | |
+| Connect | battery, firmware | – | works, firmware 16 | the connection to all others |
+| Electric Cannon | yes | yes | works | also with a weak shot |
+| Starter | yes | yes | testers wanted | also reports when it releases a marble |
+| Trigger | yes | – | testers wanted | |
+| Finish Trigger | yes | – | testers wanted | |
+| Controller | yes | – | testers wanted | |
+| Switch | – | yes | testers wanted | |
+| Lever | – | yes | testers wanted | only when it is set to a color |
+| Sound | – | yes | testers wanted | plays a sound of its own choice; which one cannot be selected |
+| Color Detector | yes | – | testers wanted | |
 | Elevator, Light | – | – | – | they do not take part in the radio communication |
 
-**Help wanted:** "Not yet" means that an element is built after what is known about the protocol and works with an
-emulator, but nobody has tried it yet. If you have one, please [tell us how it
+**Testers wanted:** The signals of these elements come from Ravensburger's own
+[GraviTrax-Connect](https://github.com/Ravensburger-Verlag-GmbH/GraviTrax-Connect) library and work with an emulated
+Connect. They have not been tried on a real track yet, because the author does not have these elements. If you have one,
+please [tell us how it
 works](https://github.com/MrTomRocker/ha-marble-run/issues/new?template=element_report.yml), also when all is fine.
 
 An element that is missing here still shows up in the event *Any element*, as `unknown`. You can help to add it, see
