@@ -173,8 +173,8 @@ share with them. Nothing is shared at first, an adult chooses it in the [options
   only those play in sync.
 - **Some televisions and other players are not offered for sounds.** They do not accept files, only songs of a service,
   channels or apps.
-- **An Echo gets the sounds from the internet** and is a little slower, see [Amazon Echo](../README.md#amazon-echo).
-  Groups of them are not offered, only single ones.
+- **An Echo gets the sounds from the internet** and starts about a second later, now and then five, see
+  [Amazon Echo](../README.md#amazon-echo). Groups of them are not offered, only single ones.
 - **All other media players get the sound from Home Assistant**, so they have to reach its [internal
   address](https://www.home-assistant.io/docs/configuration/basic/). Some start with a delay; the marbles do not wait
   for them. If sounds come faster than a player can start them, it skips to the newest one. Music that is playing may be

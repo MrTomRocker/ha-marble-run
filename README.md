@@ -248,7 +248,7 @@ The block *Sound* plays twenty sounds: on the page itself, on media players at h
 |---|---|---|
 | Players that can play files, for example Sonos, HEOS (Denon, Marantz), Google Cast, DLNA, Music Assistant, ESPHome, VLC or Kodi | yes | from Home Assistant, in your own network |
 | A group of such players | yes | the same way |
-| **Amazon Echo**, through the integration [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) | yes | from the internet, see [below](#amazon-echo) |
+| **Amazon Echo**, through the integration [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) | yes, with a delay | from the internet, see [below](#amazon-echo) |
 | A group of Echo speakers | no | choose the single ones instead |
 | Players that know only the songs of a service, channels or apps, such as some televisions | no | – |
 
@@ -257,6 +257,10 @@ The block *Sound* plays twenty sounds: on the page itself, on media players at h
 - **Players start with a delay**, each with its own. The marbles do not wait for them.
 
 ### Amazon Echo
+
+> **Expect a delay.** A sound usually starts after about a second, now and then only after five. Amazon also slows down
+> whoever asks often: With a sound every few seconds for minutes, one may come even later or not at all. An Echo suits a
+> fanfare at the finish better than a *Clack* for every marble.
 
 An Echo does not accept files from Home Assistant. It only says what it is told to, and Amazon fetches every sound in
 it from the internet. Marble Run takes care of that:
@@ -273,8 +277,7 @@ up at Amazon.
 
 **Good to know**
 
-- **An Echo is slower than other players.** It suits a fanfare at the finish better than a *Clack* for every marble. If
-  sounds come faster than it can play them, it skips to the newest one.
+- **If sounds come faster than the Echo can play them**, it skips to the newest one.
 - **No internet, no sound.** The program goes on without it.
 - **Nothing about your home leaves it this way** except what an Echo needs anyway: jsDelivr sees that Amazon fetches a
   sound, but not for whom.
@@ -520,6 +523,7 @@ actions:
 | The app cannot connect | Turn the switch *Connection* off. |
 | A speaker plays a moment of music or of an older sound after a sound | It goes on with its own queue, as players with HEOS from Denon and Marantz do, and is stopped right away. Empty the queue in the app of the manufacturer. |
 | A media player is not offered for sounds | It accepts only songs of a service, channels or apps, see [Media players](#media-players). An Echo needs the integration *Alexa Devices*, and groups of them do not work. |
+| A sound on an Echo comes late or is missing, and the log says `Too Many Requests` | Amazon got too many requests in a short time. Let the Echo play less often, or choose another media player. |
 | An Echo says that it has trouble with a skill instead of playing a sound | Amazon could not fetch the sound from the internet. Try again later, see [Amazon Echo](#amazon-echo). |
 
 Still stuck? Open the integration under **Settings → Devices & services**, choose **Enable debug logging** in the menu
