@@ -25,6 +25,9 @@ jobs:
             spec: ""
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A test looks at the commit that the sounds for an Echo come from.
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"

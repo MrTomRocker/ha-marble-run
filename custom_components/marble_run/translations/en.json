@@ -375,7 +375,7 @@
   "options": {
     "step": {
       "init": {
-        "description": "**Programs can use this if you share it:**\n\n- **Switch:** lights (`light`), switches (`switch`, `input_boolean`), fans (`fan`), shutters, blinds and awnings (`cover`), scenes (`scene`), scripts (`script`), buttons (`button`, `input_button`)\n- **Wait for:** lights, switches, fans, covers and buttons, and also remotes and doorbells (`event`), doors, windows and motion sensors (`binary_sensor`)\n- **Play sounds:** media players that can play files (`media_player`), so no Echo\n\nLocks, motorized doors and gates, heating, alarms, and buttons that restart or update something are left out. **This only works if Home Assistant knows them as such:** A door opener that is an ordinary button, switch or script there is included.",
+        "description": "**Programs can use this if you share it:**\n\n- **Switch:** lights (`light`), switches (`switch`, `input_boolean`), fans (`fan`), shutters, blinds and awnings (`cover`), scenes (`scene`), scripts (`script`), buttons (`button`, `input_button`)\n- **Wait for:** lights, switches, fans, covers and buttons, and also remotes and doorbells (`event`), doors, windows and motion sensors (`binary_sensor`)\n- **Play sounds:** media players that can play files (`media_player`), and an Echo through the integration Alexa Devices\n\nLocks, motorized doors and gates, heating, alarms, and buttons that restart or update something are left out. **This only works if Home Assistant knows them as such:** A door opener that is an ordinary button, switch or script there is included.",
         "data": {
           "all_things": "Share all of it",
           "areas": "Share rooms",

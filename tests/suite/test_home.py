@@ -192,8 +192,8 @@ def test_every_deed_can_be_called() -> None:
             },
             ("speaker", (), ()),
         ),
-        # Whatever is in the options, nothing else gets through. An Echo plays only
-        # songs of a service, and some televisions only channels.
+        # Whatever is in the options, nothing else gets through. Some players know only
+        # the songs of a service, and some televisions only channels.
         (
             "media_player.a",
             {"supported_features": MediaPlayerEntityFeature.PLAY_MEDIA},
@@ -706,13 +706,14 @@ async def test_options(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
     assert set(selector.config["exclude_entities"]) == {*own, "cover.garage"}
     # The user interface shows a player that has any of these features.
     players = [
-        (choice.get("integration"), choice["supported_features"])
+        (choice.get("integration"), choice.get("supported_features"))
         for choice in selector.config["filter"]
         if "media_player" in choice["domain"]
     ]
     assert players == [
         (None, [MediaPlayerEntityFeature.BROWSE_MEDIA]),
         ("group", [MediaPlayerEntityFeature.PLAY_MEDIA]),
+        ("alexa_devices", None),
     ]
     await hass.config_entries.options.async_configure(
         result["flow_id"], {CONF_THINGS: [LAMP], "refresh_interval": 2, "resends": 3}

@@ -89,9 +89,9 @@ actions:
 
 ### An Echo joins in
 
-With the integration [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/), an Echo can speak and
-play the sounds that Amazon provides: applause, a church bell, a lion. It cannot play the sounds of the [programming
-page](programming.md), but there is a simple way around: a script.
+With the integration [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/), an Echo plays the
+sounds of the [programming page](programming.md), see [Amazon Echo](../README.md#amazon-echo). A script gets more out of
+it: The Echo can speak, and play the sounds that Amazon provides, such as applause, a church bell or a lion.
 
 ```yaml
 alias: Crowd goes wild

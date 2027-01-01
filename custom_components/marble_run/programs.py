@@ -32,7 +32,16 @@ from .core.program import (
     source_of,
 )
 from .core.protocol import Color, Signal, Target
-from .home import ActionCall, Home, service_call, sound_call, stop_call, volume_call
+from .echo import async_is_echo, async_voice
+from .home import (
+    ActionCall,
+    Home,
+    echo_call,
+    service_call,
+    sound_call,
+    stop_call,
+    volume_call,
+)
 from .panel import async_sound_path
 from .speaker import SpeakerWatch
 from .store import TimesStore
@@ -559,24 +568,40 @@ class ProgramManager:
         try:
             while queued := self._next_sounds.pop(speaker, None):
                 context, sound = queued
-                watch = self._watches.setdefault(
-                    speaker, SpeakerWatch(self._hass, speaker)
-                )
-                await watch.async_prepare()
-                thing = self.home.things.get(speaker)
-                if sound.volume and thing and thing.volume:
-                    await self._call(
-                        context, speaker, partial(volume_call, speaker, sound.volume)
-                    )
-                path = async_sound_path(self._hass, sound.sound)
-                if await self._call(
-                    context, speaker, partial(sound_call, self._hass, speaker, path)
-                ):
-                    watch.async_watch(
-                        SOUNDS[sound.sound], partial(self._silence, context, speaker)
-                    )
+                if async_is_echo(self._hass, speaker):
+                    await self._play_on_echo(context, speaker, sound)
+                else:
+                    await self._play_file(context, speaker, sound)
         finally:
             self._playing.discard(speaker)
+
+    async def _play_file(self, context: Context, speaker: str, sound: Sound) -> None:
+        watch = self._watches.setdefault(speaker, SpeakerWatch(self._hass, speaker))
+        await watch.async_prepare()
+        await self._set_volume(context, speaker, sound)
+        path = async_sound_path(self._hass, sound.sound)
+        if await self._call(
+            context, speaker, partial(sound_call, self._hass, speaker, path)
+        ):
+            watch.async_watch(
+                SOUNDS[sound.sound], partial(self._silence, context, speaker)
+            )
+
+    async def _play_on_echo(self, context: Context, echo: str, sound: Sound) -> None:
+        if (voice := async_voice(self._hass, echo)) is None:
+            self._report(echo, "its entity to speak is missing")
+            return
+        await self._set_volume(context, echo, sound)
+        if await self._call(context, echo, partial(echo_call, voice, sound.sound)):
+            # Amazon takes every sound at once and lets them wait for each other.
+            await asyncio.sleep(SOUNDS[sound.sound])
+
+    async def _set_volume(self, context: Context, speaker: str, sound: Sound) -> None:
+        thing = self.home.things.get(speaker)
+        if sound.volume and thing and thing.volume:
+            await self._call(
+                context, speaker, partial(volume_call, speaker, sound.volume)
+            )
 
     @callback
     def _silence(self, context: Context, speaker: str) -> asyncio.Task[bool]:

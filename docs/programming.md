@@ -142,7 +142,7 @@ share with them. Nothing is shared at first, an adult chooses it in the [options
 | Remote or doorbell (event) | – | pressed |
 | Door, window or opening sensor | – | opens, closes, changes |
 | Motion, occupancy or presence sensor | – | motion, all quiet, changes |
-| Media player that can play files | –, but the block *Sound* can play on it | – |
+| Media player that can play files, and an Echo | –, but the block *Sound* can play on it | – |
 
 - **There are three ways to share, and they add up:** *Share all of it*, *Share rooms* (the areas of Home Assistant) and
   *Share individually*. The first two share everything in this table, also what is added or moved there later. Hidden
@@ -171,9 +171,11 @@ share with them. Nothing is shared at first, an adult chooses it in the [options
 - **A sound can come from several places at once:** choose as many as you like under *Where should it play?*. They do not
   start at exactly the same moment. For several speakers in one room, share a group of the manufacturer if there is one:
   only those play in sync.
-- **Echo speakers and some televisions are not offered for sounds.** They do not accept files, only songs of a service,
-  channels or apps. For an Echo, a script gets around that, see [An Echo joins in](ideas.md#an-echo-joins-in).
-- **Media players get the sound from Home Assistant**, so they have to reach its [internal
+- **Some televisions and other players are not offered for sounds.** They do not accept files, only songs of a service,
+  channels or apps.
+- **An Echo gets the sounds from the internet** and is a little slower, see [Amazon Echo](../README.md#amazon-echo).
+  Groups of them are not offered, only single ones.
+- **All other media players get the sound from Home Assistant**, so they have to reach its [internal
   address](https://www.home-assistant.io/docs/configuration/basic/). Some start with a delay; the marbles do not wait
   for them. If sounds come faster than a player can start them, it skips to the newest one. Music that is playing may be
   interrupted, depending on the player.

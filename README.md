@@ -53,8 +53,9 @@ Ravensburger.
 **Start here:** [Why?](#why-connect-a-marble-run) · [Features](#features) · [Requirements](#requirements) ·<!-- ha-marketplace:exclude-start -->
 [Installation](#installation) ·<!-- ha-marketplace:exclude-end -->
 [Getting started](#getting-started)<br>
-**Understand it:** [How it works](#how-it-works) · [Programming page](#programming-page) · [Bridge mode](#bridge-mode) ·
-[Supported elements](#supported-elements) · [Limitations](#known-limitations)<br>
+**Understand it:** [How it works](#how-it-works) · [Programming page](#programming-page) · [Media
+players](#media-players) · [Bridge mode](#bridge-mode) · [Supported elements](#supported-elements) ·
+[Limitations](#known-limitations)<br>
 **Go deeper:** [Entities](#entities) · [Actions](#actions) · [Options](#options) · [Programs in
 detail](https://github.com/MrTomRocker/ha-marble-run/blob/main/docs/programming.md) · [Bluetooth and
 proxies](https://github.com/MrTomRocker/ha-marble-run/blob/main/docs/bluetooth.md) · [Voice
@@ -86,7 +87,8 @@ switch it, and the device can start a marble.
   marbles, counts them and decides when a Switch flips.
 - **Children do not need Home Assistant for it.** They put colored blocks in a row and press *Start*. What they can
   switch at home is up to you.
-- **It stays at home.** Bluetooth only, no account, no cloud, and the app is not needed.
+- **It stays at home.** Bluetooth only, no account, no cloud, and the app is not needed. The one exception is up to you:
+  an [Echo](#amazon-echo) gets its sounds from the internet.
 - **It cleans up after itself.** Elements that a program locks are unlocked when it ends, and all of them before Home
   Assistant stops or restarts.
 
@@ -117,7 +119,7 @@ switch it, and the device can start a marble.
   tap a single row and it runs, or press its number on the keyboard.
 - 🏠 **Your home as a block:** lamps with color and brightness, switches, covers, fans, scenes, scripts and buttons. Only
   what you share, one by one, by room or all of it.
-- 🔊 **20 sounds** from fanfare to racing car, on the tablet or on your speakers.
+- 🔊 **20 sounds** from fanfare to racing car, on the tablet or on your [speakers](#media-players), even on an Echo.
 - 💾 **Programs are files** if you like: save them, give them to friends, load theirs.
 
 ⚙️ **Fit in: at home in Home Assistant**
@@ -236,6 +238,50 @@ program at a time. Every row has a ▶ of its own, to try it out or to use it li
 
 **[All about the programming page](https://github.com/MrTomRocker/ha-marble-run/blob/main/docs/programming.md)**:
 the blocks, what can be shared, what happens when the Connect is switched off, and ideas to build.
+
+## Media players
+
+The block *Sound* plays twenty sounds: on the page itself, on media players at home, or on several of them at once.
+[Share](#options) a media player, and it appears in the block under *Where should it play?*.
+
+| Media player | Sounds | How it gets them |
+|---|---|---|
+| Players that can play files, for example Sonos, HEOS (Denon, Marantz), Google Cast, DLNA, Music Assistant, ESPHome, VLC or Kodi | yes | from Home Assistant, in your own network |
+| A group of such players | yes | the same way |
+| **Amazon Echo**, through the integration [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) | yes | from the internet, see [below](#amazon-echo) |
+| A group of Echo speakers | no | choose the single ones instead |
+| Players that know only the songs of a service, channels or apps, such as some televisions | no | – |
+
+- **Programs only play sounds.** They do not turn media players on or off and do not start music.
+- **The volume stays as it is**, unless *Set the volume* is ticked in the block. Afterwards it stays that way.
+- **Players start with a delay**, each with its own. The marbles do not wait for them.
+
+### Amazon Echo
+
+An Echo does not accept files from Home Assistant. It only says what it is told to, and Amazon fetches every sound in
+it from the internet. Marble Run takes care of that:
+
+1. Instead of the file, the Echo is asked to say something that consists of nothing but the sound. There are no words.
+2. Amazon fetches the sound from [jsDelivr](https://www.jsdelivr.com/), a free service that delivers files from public
+   GitHub repositories. The sounds are in the folder
+   [echo-sounds](https://github.com/MrTomRocker/ha-marble-run/tree/main/echo-sounds), in the format that Amazon wants.
+3. The Echo plays it.
+
+**What you need:** the integration *Alexa Devices*, and the media player of the Echo shared in the
+[options](#options). Your Home Assistant does not have to be reachable from the internet, and there is nothing to set
+up at Amazon.
+
+**Good to know**
+
+- **An Echo is slower than other players.** It suits a fanfare at the finish better than a *Clack* for every marble. If
+  sounds come faster than it can play them, it skips to the newest one.
+- **No internet, no sound.** The program goes on without it.
+- **Nothing about your home leaves it this way** except what an Echo needs anyway: jsDelivr sees that Amazon fetches a
+  sound, but not for whom.
+- **If the Echo says that it has trouble with a skill**, Amazon could not fetch the sound. Try again later.
+
+An Echo can also [speak and play the sounds of
+Amazon](https://github.com/MrTomRocker/ha-marble-run/blob/main/docs/ideas.md#an-echo-joins-in), with a script.
 
 ## Bridge mode
 
@@ -473,7 +519,8 @@ actions:
 | An element does not react | Wake it up, and check that it is set to the color you send. |
 | The app cannot connect | Turn the switch *Connection* off. |
 | A speaker plays a moment of music or of an older sound after a sound | It goes on with its own queue, as players with HEOS from Denon and Marantz do, and is stopped right away. Empty the queue in the app of the manufacturer. |
-| An Echo or a television is not offered for sounds | It does not accept sound files, only songs of a service, channels or apps. For an Echo, [a script](https://github.com/MrTomRocker/ha-marble-run/blob/main/docs/ideas.md#an-echo-joins-in) gets around that. |
+| A media player is not offered for sounds | It accepts only songs of a service, channels or apps, see [Media players](#media-players). An Echo needs the integration *Alexa Devices*, and groups of them do not work. |
+| An Echo says that it has trouble with a skill instead of playing a sound | Amazon could not fetch the sound from the internet. Try again later, see [Amazon Echo](#amazon-echo). |
 
 Still stuck? Open the integration under **Settings → Devices & services**, choose **Enable debug logging** in the menu
 and reproduce the problem. Then [open an issue](https://github.com/MrTomRocker/ha-marble-run/issues) with the log

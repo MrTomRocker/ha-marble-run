@@ -41,6 +41,7 @@ from homeassistant.components.media_player import (
     MediaType,
     async_process_play_media_url,
 )
+from homeassistant.components.notify import DOMAIN as NOTIFY_DOMAIN
 from homeassistant.components.script import DOMAIN as SCRIPT_DOMAIN
 from homeassistant.const import (
     ATTR_DEVICE_CLASS,
@@ -78,6 +79,7 @@ from homeassistant.helpers.selector import (
 
 from .const import DOMAIN
 from .core.program import CHANGED, Act, Change, Program
+from .echo import ALEXA_DOMAIN, async_is_echo, async_voice, spoken
 
 _DOORS = (
     BinarySensorDeviceClass.DOOR,
@@ -121,6 +123,8 @@ FILTER: Final[list[EntityWithDeviceFilterSelectorConfig]] = [
         "integration": GROUP_DOMAIN,
         "supported_features": ["media_player.MediaPlayerEntityFeature.PLAY_MEDIA"],
     },
+    # An Echo cannot do it either, but it can say a sound.
+    {"domain": Platform.MEDIA_PLAYER, "integration": ALEXA_DOMAIN},
 ]
 
 DOMAINS = frozenset(
@@ -206,8 +210,17 @@ class Thing:
 @callback
 def async_things(hass: HomeAssistant, entity_ids: Iterable[str]) -> dict[str, Thing]:
     """Return what there is of the chosen entities."""
-    things = (thing_from(hass.states.get(entity_id)) for entity_id in entity_ids)
+    things = (async_thing(hass, entity_id) for entity_id in entity_ids)
     return {thing.id: thing for thing in things if thing}
+
+
+@callback
+def async_thing(hass: HomeAssistant, entity_id: str) -> Thing | None:
+    """Return what programs can do with an entity, if there is anything."""
+    return thing_from(
+        hass.states.get(entity_id),
+        speaks=async_voice(hass, entity_id) is not None,
+    )
 
 
 @callback
@@ -247,8 +260,11 @@ def _is_off_limits(state: State) -> bool:
     return state.attributes.get(ATTR_DEVICE_CLASS) in _OFF_LIMITS.get(state.domain, ())
 
 
-def thing_from(state: State | None) -> Thing | None:
-    """Return what programs can do with an entity, if there is anything."""
+def thing_from(state: State | None, *, speaks: bool = False) -> Thing | None:
+    """Return what programs can do with an entity in this state.
+
+    Its state does not tell that an Echo can play the sounds by saying them.
+    """
     if state is None or _is_off_limits(state):
         return None
     device_class = state.attributes.get(ATTR_DEVICE_CLASS)
@@ -299,7 +315,7 @@ def thing_from(state: State | None) -> Thing | None:
             kind, deeds, changes = "button", ("press",), ("pressed",)
         case Platform.EVENT if device_class in _BUTTONS and _press(state):
             kind, changes = "button", ("pressed",)
-        case Platform.MEDIA_PLAYER if _plays_files(state):
+        case Platform.MEDIA_PLAYER if speaks or _plays_files(state):
             kind, changes = SPEAKER, ()
         case _:
             return None
@@ -466,6 +482,9 @@ class Home:
         def _registry_changed(event: Event[er.EventEntityRegistryUpdatedData]) -> None:
             # It may be hidden now, or in another area.
             self._update(event.data["entity_id"])
+            if split_entity_id(event.data["entity_id"])[0] == NOTIFY_DOMAIN:
+                # An Echo can play sounds as soon as it can speak.
+                self._update_all_soon()
 
         @callback
         def _device_moved(event: Event[dr.EventDeviceRegistryUpdatedData]) -> None:
@@ -530,7 +549,7 @@ class Home:
     @callback
     def _update(self, entity_id: str) -> None:
         """Tell the page if a thing appeared, disappeared, or can do something else."""
-        thing = thing_from(self._hass.states.get(entity_id))
+        thing = async_thing(self._hass, entity_id)
         if thing and not self._is_shared(entity_id):
             thing = None
         if thing == self.things.get(entity_id):
@@ -578,6 +597,16 @@ def sound_call(hass: HomeAssistant, speaker: str, path: str) -> ActionCall:
     )
 
 
+def echo_call(voice: str, sound: str) -> ActionCall:
+    """Return the action that lets an Echo say a sound."""
+    # The constants for these have a new name after Home Assistant 2026.12.
+    return (
+        NOTIFY_DOMAIN,
+        "send_message",
+        {ATTR_ENTITY_ID: voice, "message": spoken(sound)},
+    )
+
+
 def volume_call(speaker: str, volume: int) -> ActionCall:
     """Return the action that sets how loud a speaker is."""
     return (
@@ -602,12 +631,15 @@ def stop_call(speaker: str) -> ActionCall:
 @callback
 def async_selector(hass: HomeAssistant) -> EntitySelector:
     """Return the field of the options that chooses the things."""
+    entities = er.async_get(hass).entities.values()
     exclude = [
         # A program must not switch off the connection it runs on.
+        *(entity.entity_id for entity in entities if entity.platform == DOMAIN),
         *(
             entity.entity_id
-            for entity in er.async_get(hass).entities.values()
-            if entity.platform == DOMAIN
+            for entity in entities
+            if async_is_echo(hass, entity.entity_id)
+            and async_voice(hass, entity.entity_id) is None
         ),
         *(
             state.entity_id
