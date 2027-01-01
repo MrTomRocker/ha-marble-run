@@ -91,6 +91,9 @@ class AnyStoneEvent(GravitraxEvent):
     @override
     def _received(self, signal: Signal) -> None:
         """Report the colour and name the kind of element."""
+        if signal.color is None:
+            # A silver or gold marble. Only the Color Detector has events for these.
+            return
         stone = Stone(signal.stone).key if signal.stone in Stone else "unknown"
         self._trigger_event(signal.color.key, {ATTR_STONE: stone})
         self.async_write_ha_state()
@@ -107,8 +110,8 @@ class StoneEvent(GravitraxEvent):
         """Report the colour, or a special event with the colour as an attribute."""
         if signal.stone != self.entity_description.stone:
             return
-        color = signal.color.key
-        if signal.ordinary:
+        color = signal.color.key if signal.color else None
+        if signal.ordinary and color:
             self._trigger_event(color)
         elif special := self.entity_description.special.get(signal.status):
             self._trigger_event(special, {ATTR_COLOR: color})

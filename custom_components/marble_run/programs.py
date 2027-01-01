@@ -242,7 +242,7 @@ class ProgramManager:
             {
                 "type": "signal",
                 "source": source_of(signal),
-                "color": signal.color.key,
+                "color": signal.color.key if signal.color else None,
             }
         )
 

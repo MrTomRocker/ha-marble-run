@@ -51,6 +51,7 @@ from custom_components.marble_run.core.program import (
     Stopwatch,
 )
 from custom_components.marble_run.core.protocol import (
+    MARBLES,
     Color,
     Signal,
     Status,
@@ -320,7 +321,9 @@ async def test_special_events(
 ) -> None:
     """What an element reports besides its colour reaches events and programs alike."""
     (source,) = [key for key, value in SOURCES.items() if value == (stone, status)]
-    start = {"source": source, "color": "green"}
+    # A silver or gold marble has no colour to choose.
+    any_color = (stone, status) in MARBLES
+    start = {"source": source, "color": "any" if any_color else "green"}
     program_id = await save(ask, row(SOUND, start=start))
     await ask("programs/start", program_id=program_id)
     events: list[dict[str, Any]] = []
@@ -328,7 +331,10 @@ async def test_special_events(
     sound = {"type": "sound", "sound": "bell"}
 
     # Another colour and an ordinary signal of the same element do not count.
-    connect.link.on_data(received(stone, status, Color.BLUE))
+    if any_color:
+        connect.link.on_data(received(stone, Target.ALL, Color.BLUE))
+    else:
+        connect.link.on_data(received(stone, status, Color.BLUE))
     connect.link.on_data(received(stone, Target.ALL, Color.GREEN))
     await wait_for(lambda: len([e for e in events if e["type"] == "signal"]) == 2)
     assert sound not in events

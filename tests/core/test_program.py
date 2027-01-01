@@ -263,6 +263,8 @@ def test_dark_lamp_has_no_brightness() -> None:
         ("gold", None, signal(Stone.COLOR_SENSOR, status=Status.GOLD), True),
         ("gold", None, signal(Stone.COLOR_SENSOR, status=Status.SILVER), False),
         ("gold", None, signal(Stone.COLOR_SENSOR), False),
+        # A status nobody knows still has a colour.
+        ("color_sensor", Color.RED, signal(Stone.COLOR_SENSOR, status=222), True),
         ("cannon", None, signal(Stone.CANNON, status=Target.CANNON_LOW_SHOT), True),
     ],
 )
@@ -289,6 +291,18 @@ def test_match(
 def test_source_of(received: Signal, expected: str) -> None:
     """A signal is named after what a row would wait for."""
     assert source_of(received) == expected
+
+
+@pytest.mark.parametrize("source", ["silver", "gold"])
+def test_marble_has_no_color(source: str) -> None:
+    """Whatever colour was chosen once for a silver or gold marble is forgotten."""
+    stored = Program.from_dict(
+        data(row(SEND, start={"source": source, "color": "blue"}))
+    )
+    assert stored.as_dict()["rows"][0]["start"] == {"source": source, "color": "any"}
+    status = Status[source.upper()]
+    assert Match(source, None).matches(Signal(Stone.COLOR_SENSOR, status, None, b""))
+    assert not Match("any", None).matches(Signal(Stone.COLOR_SENSOR, status, None, b""))
 
 
 def test_things() -> None:

@@ -272,7 +272,7 @@ locked: Start Home Assistant and let the Connect connect, then turn *Bridge mode
 | Switch | – | yes | testers wanted | |
 | Lever | – | yes | testers wanted | only when it is set to a color |
 | Sound | – | yes | testers wanted | plays a sound of its own choice; which one cannot be selected |
-| Color Detector | yes | – | testers wanted | |
+| Color Detector | yes | – | testers wanted | the color of the marble decides, there is nothing to set |
 | Elevator, Light | – | – | – | they do not take part in the radio communication |
 
 **Testers wanted:** The signals of these elements come from Ravensburger's own
@@ -302,8 +302,10 @@ An element that is missing here still shows up in the event *Any element*, as `u
 | Color Detector | the colors, `silver` and `gold` |
 | Cannon | `red`, `green`, `blue` |
 
-The color is the channel the element is set to. `pressed`, `silver` and `gold` carry it in the attribute `color`. A
-Cannon reports every shot of its own button the same way. Shots fired by Home Assistant are not reported.
+The color is the channel the element is set to. For the Color Detector it is the color of the marble. `pressed` carries
+it in the attribute `color`. So do `silver` and `gold`, which only the Color Detector reports; there it is empty if the
+signal came without a color, and *Any element* leaves such a signal out. A Cannon reports every shot of its own button
+the same way. Shots fired by Home Assistant are not reported.
 
 ### Buttons: what you can send
 
@@ -475,8 +477,8 @@ actions:
 
 Still stuck? Open the integration under **Settings → Devices & services**, choose **Enable debug logging** in the menu
 and reproduce the problem. Then [open an issue](https://github.com/MrTomRocker/ha-marble-run/issues) with the log
-and the diagnostics, which you download in the same menu. The diagnostics contain no Bluetooth address and no names from
-your home. Check the log before you publish it.
+and the diagnostics, which you download in the same menu. The diagnostics contain the last 50 signals of your track, but
+no Bluetooth address and no names from your home. Check the log before you publish it.
 
 Please do not contact Ravensburger about this integration.
 

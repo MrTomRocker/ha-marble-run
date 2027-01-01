@@ -160,6 +160,11 @@
       "cannon": "Normal shot",
       "cannon_low_shot": "Weak shot"
     },
+    "marble": {
+      "red": "Red marble",
+      "green": "Green marble",
+      "blue": "Blue marble"
+    },
     "sound": {
       "roll": "Rolling",
       "clack": "Clacking",

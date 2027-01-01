@@ -196,9 +196,11 @@ async def test_events(
     ("stone", "status", "name"),
     [
         (11, 0, "unknown"),
-        (1, 222, "trigger"),
+        (11, 222, "unknown"),
         # Known, but not from this kind of element.
         (1, 202, "trigger"),
+        (1, 209, "trigger"),
+        (10, 210, "cannon"),
     ],
 )
 async def test_unknown_signals(
@@ -217,6 +219,37 @@ async def test_unknown_signals(
     assert change.data["entity_id"] == entity_id(hass, "event", "any")
     attributes = change.data["new_state"].attributes
     assert (attributes["event_type"], attributes["stone"]) == ("green", name)
+
+
+async def test_unknown_status(
+    hass: HomeAssistant, connect: FakeConnect, loaded: MockConfigEntry
+) -> None:
+    """A known element that says something new still reports its color."""
+    connect.link.on_data(received(8, 222, 3))
+    await hass.async_block_till_done()
+    for key in ("any", "color_sensor"):
+        current = hass.states.get(entity_id(hass, "event", key))
+        assert current.attributes["event_type"] == "blue"
+
+
+@pytest.mark.parametrize(("status", "marble"), [(209, "silver"), (210, "gold")])
+@pytest.mark.parametrize("channel", [0, 4])
+async def test_marble_without_color(
+    hass: HomeAssistant,
+    connect: FakeConnect,
+    loaded: MockConfigEntry,
+    status: int,
+    marble: str,
+    channel: int,
+) -> None:
+    """Only the Color Detector reports a silver or gold marble without a color."""
+    changes = async_capture_events(hass, "state_changed")
+    connect.link.on_data(received(8, status, channel))
+    await hass.async_block_till_done()
+    (change,) = changes
+    assert change.data["entity_id"] == entity_id(hass, "event", "color_sensor")
+    attributes = change.data["new_state"].attributes
+    assert (attributes["event_type"], attributes["color"]) == (marble, None)
 
 
 async def test_signals_of_a_connect_do_not_count(

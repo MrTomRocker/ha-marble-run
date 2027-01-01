@@ -26,7 +26,7 @@ You cannot break anything. *Undo* takes back every change.
 | Block | What it does |
 |---|---|
 | Send | Sends a color to a kind of element, or to all of them. The Cannon also has a weak shot. |
-| Listen | Waits for a color from a kind of element, up to 20 times in a row. Also for the button of a Starter, a silver or gold marble, or for [something at home](#lights-doors-and-buttons-in-programs). |
+| Listen | Waits for a color from a kind of element, up to 20 times in a row. Also for the button of a Starter, a marble in the Color Detector (red, green, blue, silver or gold), or for [something at home](#lights-doors-and-buttons-in-programs). |
 | Pause | Waits for 0.5 to 60 seconds. Signals that arrive in the meantime are not heard. |
 | Sound | Plays one of twenty sounds, from a bell to a racing car: on every device on which the page is open, on [media players](#lights-doors-and-buttons-in-programs) that you share, or on both. *Set the volume* makes it louder or quieter. |
 | Home | Switches something at home, see [below](#lights-doors-and-buttons-in-programs). |

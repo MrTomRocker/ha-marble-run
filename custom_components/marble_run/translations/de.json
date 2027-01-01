@@ -160,6 +160,11 @@
       "cannon": "Normaler Schuss",
       "cannon_low_shot": "Schwacher Schuss"
     },
+    "marble": {
+      "red": "Rote Kugel",
+      "green": "Grüne Kugel",
+      "blue": "Blaue Kugel"
+    },
     "sound": {
       "roll": "Rollen",
       "clack": "Klackern",

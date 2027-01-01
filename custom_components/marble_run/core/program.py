@@ -18,7 +18,7 @@ from dataclasses import dataclass, replace
 from time import monotonic
 from typing import Any, Self, override
 
-from .protocol import Color, Signal, Status, Stone, Target
+from .protocol import MARBLES, Color, Signal, Status, Stone, Target
 
 MAX_NAME_LENGTH = 40
 MAX_ROWS = 6
@@ -258,10 +258,10 @@ def _match(data: Any) -> Match | Change:
     data = _mapping(data)
     if "thing" in data:
         return Change(_thing(data), _one_of(data, "change", CHANGES))
-    return Match(
-        _one_of(data, "source", tuple(SOURCES)),
-        _choice(data, "color", {**_COLORS, ANY: None}),
-    )
+    source = _one_of(data, "source", tuple(SOURCES))
+    color = _choice(data, "color", {**_COLORS, ANY: None})
+    # A silver or gold marble has no colour to choose.
+    return Match(source, None if SOURCES[source] in MARBLES else color)
 
 
 @dataclass(frozen=True, slots=True)

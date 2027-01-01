@@ -74,6 +74,47 @@ def test_decode_rejects_unknown_color(color: int) -> None:
     assert decode(data) == ([], [data])
 
 
+@pytest.mark.parametrize("color", [0, 4, 255])
+@pytest.mark.parametrize("status", [Status.SILVER, Status.GOLD])
+def test_decode_marble_without_color(status: Status, color: int) -> None:
+    """A silver or gold marble counts on any channel, if the Color Detector saw it."""
+    data = received(Stone.COLOR_SENSOR, status, color)
+    assert decode(data) == ([Signal(Stone.COLOR_SENSOR, status, None, data)], [])
+
+
+@pytest.mark.parametrize(
+    ("stone", "status"),
+    [
+        (Stone.TRIGGER, Status.SILVER),
+        (Stone.CANNON, Status.GOLD),
+        (11, Status.GOLD),
+        (Stone.COLOR_SENSOR, 0),
+        (Stone.COLOR_SENSOR, 205),
+    ],
+)
+def test_decode_rejects_everything_else_without_color(stone: int, status: int) -> None:
+    """No other element and no other signal gets away without a colour."""
+    data = received(stone, status, 0)
+    assert decode(data) == ([], [data])
+
+
+def test_decode_rejects_marble_with_wrong_checksum() -> None:
+    """The checksum counts for these marbles, too."""
+    data = bytearray(received(Stone.COLOR_SENSOR, Status.GOLD, 0))
+    data[5] ^= 1
+    assert decode(bytes(data)) == ([], [bytes(data)])
+
+
+@pytest.mark.parametrize(
+    ("status", "expected"),
+    [*((target, True) for target in Target), (222, True)]
+    + [(status, False) for status in Status],
+)
+def test_ordinary(status: int, expected: bool) -> None:
+    """A status nobody knows must not hide the colour."""
+    assert Signal(1, status, Color.RED, b"").ordinary is expected
+
+
 def _signal(message_id: int) -> Signal:
     return decode(received(1, 0, 1, message_id=message_id))[0][0]
 

@@ -34,11 +34,13 @@ const VARIANTS = {
   color_sensor: ["color_sensor", "silver", "gold"],
   cannon: ["cannon", "cannon_low_shot"],
 };
-// Nobody knows yet on which color the Color Detector reports these marbles.
+// These marbles have no color of the track, so there is none to choose.
 const COLORLESS = ["silver", "gold"];
 const ELEMENTS = Object.fromEntries(
   Object.entries(VARIANTS).flatMap(([element, variants]) => variants.map((variant) => [variant, element])),
 );
+/** Whether a signal is about a marble, and its color that of the marble. */
+const ofMarble = (source) => VARIANTS.color_sensor.includes(source);
 const SOUNDS = {
   roll: "stone:roll",
   clack: "stone:clack",
@@ -271,6 +273,13 @@ const hexagon = (x, y, r) => {
   return `M${x} ${y - r}l${side} ${half}v${r}l${-side} ${half}l${-side} ${-half}v${-r}z`;
 };
 const button = (x, y) => [hexagon(x, y, 11.5) + ball(x, y, 4.5), { "fill-rule": "evenodd" }];
+// The color comes from the style, so that it is the one of the signals.
+const colored = (color) => [
+  [ball(24, 24, 18), { class: color }],
+  [ball(24, 24, 18), { fill: "#000", opacity: ".25" }],
+  [ball(22.5, 22.5, 15.5), { class: color }],
+  [ball(17, 16, 4.5), { fill: "#fff", opacity: ".85" }],
+];
 const marble = (color, shade) => [
   [ball(24, 24, 18), { fill: shade }],
   [ball(22.5, 22.5, 15.5), { fill: color }],
@@ -374,6 +383,9 @@ const STONES = {
   boing: [["M12 43H36", line(5, FAINT)], ["M15 38L33 32L15 26L33 20L15 14", line(4.5)], ball(24, 6.5, 5.5)],
   drum: DRUM,
   drumroll: [...DRUM, ["M3 13V20M45 13V20", line(3.5)]],
+  red: colored("red"),
+  green: colored("green"),
+  blue: colored("blue"),
   silver: marble("#c3cad2", "#8d97a3"),
   gold: marble("#f3c14b", "#c78d1c"),
 };
@@ -1219,6 +1231,8 @@ class Page extends HTMLElement {
       if (!thing) return this.t("home.choose");
       return this.t("sentence.part", { whole: thing.name, part: this.t(`change.${changeOf(thing, match.change)}`) });
     }
+    const [, name] = this._signalFace(match);
+    if (ofMarble(match.source)) return name;
     const whole = this._who("source", match.source);
     return match.color === "any" ? whole : this.t("sentence.part", { whole, part: this.t(`color.${match.color}`) });
   }
@@ -1243,8 +1257,7 @@ class Page extends HTMLElement {
         if (atHome(block))
           return this._changeSentence(block.count > 1 ? "sentence.change_many" : "sentence.change", block);
         return this.t(block.count > 1 ? "sentence.wait_many" : "sentence.wait", {
-          color: this.t(`color.${block.color}`),
-          source: this._who("source", block.source),
+          ...this._from(block),
           count: block.count,
         });
       case "pause":
@@ -1266,10 +1279,7 @@ class Page extends HTMLElement {
     if (!start) return this.t("sentence.start");
     if (start.tap) return this.t("sentence.start_tap");
     if (atHome(start)) return this._changeSentence("sentence.start_change", start);
-    return this.t("sentence.start_signal", {
-      color: this.t(`color.${start.color}`),
-      source: this._who("source", start.source),
-    });
+    return this.t("sentence.start_signal", this._from(start));
   }
 
   _changeSentence(key, { thing: id, change, count }) {
@@ -1805,14 +1815,22 @@ class Page extends HTMLElement {
   }
 
   _tone(match) {
-    return atHome(match) ? "home" : match.color;
+    if (atHome(match)) return "home";
+    return COLORLESS.includes(match.source) ? match.source : match.color;
+  }
+
+  /** The picture and the name of who sends a signal. The Color Detector tells about a marble, so that is what counts. */
+  _signalFace({ source, color }) {
+    if (!ofMarble(source) || COLORLESS.includes(source)) return [SOURCES[source], this._short("source", source)];
+    if (!COLORS.includes(color)) return [SOURCES[source], this.t("variant.color_sensor")];
+    return [`stone:${color}`, this.t(`marble.${color}`)];
   }
 
   /** What a row listens for before anything else happens. */
   _listenFace(match, word) {
     const [picture, name] = atHome(match)
       ? this._thingFace(match, match.change)
-      : [SOURCES[match.source], this._short("source", match.source)];
+      : this._signalFace(match);
     return [h("b", {}, word), icon(picture), h("small", {}, name)];
   }
 
@@ -1823,7 +1841,7 @@ class Page extends HTMLElement {
     return h(
       "button",
       {
-        class: `tile ${block.type} ${atHome(block) ? "home" : (block.color ?? "")}`,
+        class: `tile ${block.type} ${this._tone(block) ?? ""}`,
         "aria-label": sentence,
         title: sentence,
         onclick: () => this._tapped({ kind: "block", row: r, index: i }),
@@ -1867,7 +1885,7 @@ class Page extends HTMLElement {
       case "wait": {
         const [picture, name] = atHome(block)
           ? this._thingFace(block, block.change)
-          : [SOURCES[block.source], this._short("source", block.source)];
+          : this._signalFace(block);
         return [
           icon(VERBS.wait, "verb"),
           icon(picture),
@@ -2016,15 +2034,13 @@ class Page extends HTMLElement {
   }
 
   _hear({ source, color }) {
-    this._heard.className = `heard shown ${color}`;
-    fill(
-      this._heard,
-      icon(SOURCES[source] ?? "mdi:help-circle"),
-      this.t("heard", {
-        color: this.t(`color.${color}`),
-        source: SOURCES[source] ? this._who("source", source) : this.t("source.unknown"),
-      }),
-    );
+    const words =
+      source in SOURCES
+        ? this._from({ source, color })
+        : { color: this.t(`color.${color}`), source: this.t("source.unknown") };
+    this._heard.className = `heard shown ${this._tone({ source, color })}`;
+    // The color is all around it, so the element says more here than a marble.
+    fill(this._heard, icon(SOURCES[ELEMENTS[source] ?? source] ?? "mdi:help-circle"), this.t("heard", words));
     clearTimeout(this._heardTimer);
     this._heardTimer = setTimeout(() => this._heard.classList.remove("shown"), 2500);
   }
@@ -2398,7 +2414,7 @@ class Page extends HTMLElement {
         side(!home, "mdi:circle-multiple", "from.track", () => home && onchange({ source: signal.source, color: signal.color })),
         side(home, VERBS.act, "from.home", () => !home && onchange(this._pick("changes"))),
       ),
-      !home && this._colors(data.color, true, (color) => onchange({ source: data.source, color })),
+      !home && !COLORLESS.includes(data.source) && this._colors(data.color, true, (color) => onchange({ source: data.source, color })),
       !home && this._sources(data.source, (source) => onchange({ source, color: COLORLESS.includes(source) ? "any" : data.color })),
       home && nothing && h("p", { class: "note" }, this.t("home.nothing_shared")),
       home && !nothing && this._thingGrid("changes", data.thing, (id) => onchange(this._pick("changes", id, data.change))),
@@ -2593,6 +2609,12 @@ class Page extends HTMLElement {
     return name === "target" ? this.t(`target.${key}`) : this.t(`source.${key}`);
   }
 
+  /** What is listened for, and where it comes from. A marble takes the place of the color. */
+  _from({ source, color }) {
+    if (ofMarble(source)) return { color: this._signalFace({ source, color })[1], source: this.t("source.color_sensor") };
+    return { color: this.t(`color.${color}`), source: this._who("source", source) };
+  }
+
   /** The element, with what is special about it. */
   _who(name, key) {
     const element = ELEMENTS[key] ?? key;
@@ -2762,6 +2784,8 @@ const STYLE = `
   --yellow: #f7c548;
   --home: #18bcf2;
   --home-dark: #0089b3;
+  --silver-dark: #66727f;
+  --gold-dark: #97690b;
   --page: #2e4559;
   --on-color: #fff;
   --pause: #efe6d4;
@@ -2795,6 +2819,8 @@ const STYLE = `
   --green: #54ce76;
   --blue: #75a3f9;
   --home-dark: #18bcf2;
+  --silver-dark: #aab4bf;
+  --gold-dark: #f3c14b;
   --page: #ecd09a;
   --on-color: #16202a;
   --pause: #cbbfa6;
@@ -2907,6 +2933,7 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 24px 24px; displa
   display: grid; place-items: center; background: var(--ink); color: var(--surface); font-style: normal; font-size: 13px; font-weight: 800;
 }
 .red { --c: var(--red); } .green { --c: var(--green); } .blue { --c: var(--blue); } .any { --c: var(--page); } .home { --c: var(--home); }
+.silver { --c: #aab4bf; --on-color: #1d2733; } .gold { --c: #f3c14b; --on-color: #3d2a00; }
 .tile.send { background: var(--c); color: var(--on-color); box-shadow: var(--edge); }
 .tile.act, .piece.act { background: var(--home); color: #00263a; box-shadow: var(--edge); }
 .tile em.tint { min-width: 25px; padding: 0; border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--ink); }
@@ -2916,6 +2943,8 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 24px 24px; displa
 .tile.wait, .tile.listen { background: var(--surface); color: var(--c); border: 4.5px solid var(--c); }
 .tile.wait small, .tile.listen small { color: var(--ink); }
 .tile.wait.home, .tile.listen.home { color: var(--home-dark); }
+.tile.wait.silver, .tile.listen.silver { color: var(--silver-dark); }
+.tile.wait.gold, .tile.listen.gold { color: var(--gold-dark); }
 .tile.any { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(var(--red) 0 33%, var(--green) 0 66%, var(--blue) 0) border-box; }
 .tile.pause, .piece.pause { background: var(--pause); color: var(--on-pause); box-shadow: var(--edge); }
 .tile.pause { overflow: hidden; }

@@ -80,6 +80,10 @@ class Status(IntEnum):
     GOLD = 210
 
 
+# What the Color Detector says about a marble that has none of the three colours. Nobody
+# knows yet which channel it uses for that, so these count on any channel.
+MARBLES = {(Stone.COLOR_SENSOR, Status.SILVER), (Stone.COLOR_SENSOR, Status.GOLD)}
+
 # The battery characteristic reports one of five steps, not a percentage.
 BATTERY_LEVELS = {64: 0, 96: 25, 128: 50, 160: 75, 100: 100}
 
@@ -94,13 +98,14 @@ class Signal:
 
     stone: int
     status: int
-    color: Color
+    # None only for a silver or gold marble, see MARBLES.
+    color: Color | None
     raw: bytes
 
     @property
     def ordinary(self) -> bool:
-        """Return whether it says nothing but its colour."""
-        return self.status in Target
+        """Return whether it says nothing but its colour, as far as we know."""
+        return self.status not in Status
 
 
 def encode(status: int, color: Color, nonce: int, message_id: int) -> bytes:
@@ -135,10 +140,14 @@ def decode(data: bytes) -> tuple[list[Signal], list[bytes]]:
             continue
         block = bytes(data[position : position + SIGNAL_LENGTH])
         position += SIGNAL_LENGTH
-        if block[5] != _received_checksum(block) or block[6] not in Color:
+        stone, status = block[1], block[2]
+        color = Color(block[6]) if block[6] in Color else None
+        if block[5] != _received_checksum(block) or (
+            color is None and (stone, status) not in MARBLES
+        ):
             rejected.append(block)
             continue
-        signals.append(Signal(block[1], block[2], Color(block[6]), block))
+        signals.append(Signal(stone, status, color, block))
     return signals, rejected
 
 
