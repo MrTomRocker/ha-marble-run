@@ -128,8 +128,9 @@ bluetooth_proxy:
 
 - **`active: true` is what matters.** It allows connections. On an ESP32 it is the default today, so an existing proxy
   only needs a change if it says `active: false`.
-- **Give the board only this one job.** Bluetooth needs a lot of memory. A camera, a voice assistant, a display or
-  `web_server` on the same board makes it unstable.
+- **The board may have other jobs as well**, such as reading sensors or an energy meter. Only a voice assistant should
+  get a board of its own: [ESPHome warns](https://esphome.io/components/voice_assistant/) of crashes when it shares one
+  with Bluetooth.
 - **Three connections at a time** are the default. A Connect uses one of them all the time. If you need more, a board
   with Ethernet can do four: set `connection_slots: 4`, and `max_connections: 4` under `esp32_ble`.
 
