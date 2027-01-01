@@ -1,8 +1,10 @@
 """The Connect as a device: commands, bridge mode and listeners."""
 
 import asyncio
+from collections import deque
 from collections.abc import Awaitable, Callable, Collection
 from contextlib import suppress
+from datetime import UTC, datetime
 from functools import partial
 import logging
 import random
@@ -35,6 +37,9 @@ MODE_ROUND_GAP = 0.2
 # How long to wait before locking or unlocking is tried again after a failure.
 MODE_RETRY_INTERVAL = 5.0
 
+# How many of the last signals are kept for the diagnostics.
+HISTORY_LENGTH = 50
+
 type Unsubscribe = Callable[[], None]
 
 
@@ -62,6 +67,9 @@ class ConnectDevice:
         # Received before the connection was announced.
         self._early: list[bytes] = []
         self._duplicates = DuplicateFilter()
+        # The last signals without their repeats: when, which bytes, and whether they
+        # counted. Shows what an element sends that we do not understand yet.
+        self.history: deque[tuple[datetime, bytes, bool]] = deque(maxlen=HISTORY_LENGTH)
         self._message_id = random.randrange(256)
         self._listeners: list[Callable[[], None]] = []
         self._signal_listeners: list[Callable[[Signal], None]] = []
@@ -199,17 +207,23 @@ class ConnectDevice:
         signals, rejected = decode(data)
         for block in rejected:
             _LOGGER.debug("Signal rejected: %s", block.hex(" "))
+            if all(block != known for _, known, _ in self.history):
+                self._remember(block, counted=False)
         for signal in signals:
             if not self._duplicates.is_new(signal):
                 continue
             _LOGGER.debug("Signal received: %s", signal.raw.hex(" "))
             if signal.stone == Stone.BRIDGE:
                 continue
+            self._remember(signal.raw, counted=True)
             for listener in list(self._signal_listeners):
                 try:
                     listener(signal)
                 except Exception:
                     _LOGGER.exception("Error in a signal listener")
+
+    def _remember(self, block: bytes, *, counted: bool) -> None:
+        self.history.append((datetime.now(UTC), block, counted))
 
     # Sending
 

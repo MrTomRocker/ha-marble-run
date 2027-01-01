@@ -40,7 +40,7 @@ body:
     attributes:
       label: What does not work, or what surprised you?
       description: |
-        For a Color Detector also: which channel it is set to, and what silver and gold marbles report.
+        For a Color Detector also: what silver and gold marbles report. Please attach the diagnostics of the integration afterwards, they show what it sent.
   - type: input
     id: versions
     attributes:

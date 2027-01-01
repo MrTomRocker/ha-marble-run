@@ -27,6 +27,9 @@ described at the top of
 [`core/protocol.py`](custom_components/marble_run/core/protocol.py). Lines that start with `Signal rejected` are
 just as interesting.
 
+Instead of the log, you can also attach the diagnostics, which you download in the same menu. They list the last 50
+signals, also those that did not count.
+
 ## Development
 
 You need Python 3.14 and [uv](https://docs.astral.sh/uv/). A Connect is not necessary, the tests bring their own.

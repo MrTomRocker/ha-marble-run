@@ -34,6 +34,10 @@ async def async_get_config_entry_diagnostics(
         },
         "settings": device.settings.as_dict(),
         "state": asdict(device.state),
+        "signals": [
+            {"time": time.isoformat(), "data": block.hex(" "), "counted": counted}
+            for time, block, counted in device.history
+        ],
         "bluetooth": {
             "connectable_scanners": bluetooth.async_scanner_count(
                 hass, connectable=True
